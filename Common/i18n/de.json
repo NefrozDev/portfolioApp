@@ -24,6 +24,10 @@
         "back": "Zurück zur Website"
       }
     },
+    "footer": {
+      "terms": "Nutzungsbedingungen und Datenschutzerklärung"
+    },
+    "opensInNewTab": "(öffnet in einem neuen Tab)",
     "pageUnderConstruction": "Seite im Aufbau",
     "seo": {
       "home": "Portfolio von {{ name }}, {{ position }}: Berufserfahrung, Projekte und Kontaktdaten.",
@@ -225,7 +229,12 @@
         "maxlength": "Message cannot exceed 2000 characters."
       },
       "submit": "Senden",
-      "submitting": "Wird gesendet..."
+      "submitting": "Wird gesendet...",
+      "privacy": {
+        "before": "Ihre Nachricht wird gemäß der ",
+        "link": "Datenschutzerklärung",
+        "after": " verarbeitet."
+      }
     },
     "feedback": {
       "success": "Your message has been sent.",

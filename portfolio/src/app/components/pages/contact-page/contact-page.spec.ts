@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
 import { AppLanguage } from '@common/enums/app-language.enum';
+import { APP_TRANSLATIONS } from '@common/i18n';
 import { ContactApi } from '../../../services/api/contact-api';
 import { provideTestI18n } from '../../../testing/provide-test-i18n';
 import { ContactPage } from './contact-page';
@@ -75,6 +76,86 @@ describe('ContactPage', () => {
 
     expect(host.querySelector('.contact-page__subtitle-highlight')).toBeNull();
     expect(submitButton?.textContent?.trim()).toBe('Send');
+  });
+
+  describe('privacy notice', () => {
+    const notice = () =>
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
+        '.contact-page__privacy'
+      );
+    const privacyLink = () =>
+      notice()?.querySelector<HTMLAnchorElement>('a.contact-page__privacy-link');
+    /** The notice as it is shown, without the screen-reader hint. */
+    const visibleText = () => {
+      const copy = notice()?.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('.sr-only').forEach((hint) => hint.remove());
+      return copy.textContent;
+    };
+
+    it('should sit right under the submit button, inside the form', () => {
+      const submitButton = fixture.nativeElement.querySelector(
+        '.contact-page__submit'
+      ) as HTMLButtonElement;
+
+      expect(submitButton.nextElementSibling).toBe(notice());
+      expect(notice()?.closest('form')).toBeTruthy();
+    });
+
+    it('should link the privacy part of the shared Synapse terms in a new tab', () => {
+      const link = privacyLink();
+
+      expect(link?.getAttribute('href')).toBe(
+        'http://localhost:4300/terms#privacy'
+      );
+      expect(link?.getAttribute('target')).toBe('_blank');
+      expect(link?.getAttribute('rel')).toBe('noopener');
+    });
+
+    it('should read as one sentence and announce the new tab', () => {
+      expect(visibleText()).toBe(
+        'Your message is processed as described in the privacy policy.'
+      );
+      expect(privacyLink()?.textContent).toBe(
+        'privacy policy (opens in a new tab)'
+      );
+    });
+
+    it("should keep each language's own spacing around the link", () => {
+      const translateService = TestBed.inject(TranslateService);
+
+      for (const language of Object.values(AppLanguage)) {
+        translateService.use(language).subscribe();
+        fixture.detectChanges();
+
+        const privacy = APP_TRANSLATIONS[language].contact.form.privacy;
+        expect(visibleText())
+          .withContext(language)
+          .toBe(`${privacy.before}${privacy.link}${privacy.after}`);
+        expect(privacyLink()?.textContent)
+          .withContext(language)
+          .toBe(
+            `${privacy.link} ${APP_TRANSLATIONS[language].app.opensInNewTab}`
+          );
+      }
+      // German puts the verb after the link, Italian elides into it.
+      translateService.use(AppLanguage.DE).subscribe();
+      fixture.detectChanges();
+      expect(visibleText()).toBe(
+        'Ihre Nachricht wird gemäß der Datenschutzerklärung verarbeitet.'
+      );
+      translateService.use(AppLanguage.IT).subscribe();
+      fixture.detectChanges();
+      expect(visibleText()).toBe(
+        "Il tuo messaggio viene trattato come descritto nell'informativa sulla privacy."
+      );
+    });
+
+    it('should not send anything by itself', () => {
+      privacyLink()?.addEventListener('click', (event) => event.preventDefault());
+      privacyLink()?.click();
+
+      expect(contactApi.sendMessage).not.toHaveBeenCalled();
+    });
   });
 
   it('should require only the name and message fields', () => {

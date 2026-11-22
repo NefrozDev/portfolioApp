@@ -146,6 +146,14 @@
             {{ 'contact.form.submit' | translate }}
           }
         </button>
+
+        <!-- The parts touch: each language carries its own spacing around the link. -->
+        <p class="contact-page__privacy">{{ 'contact.form.privacy.before' | translate }}<a
+            class="contact-page__privacy-link"
+            [href]="privacyUrl"
+            target="_blank"
+            rel="noopener"
+          >{{ 'contact.form.privacy.link' | translate }}<span class="sr-only"> {{ 'app.opensInNewTab' | translate }}</span></a>{{ 'contact.form.privacy.after' | translate }}</p>
       </form>
     </section>
   </div>

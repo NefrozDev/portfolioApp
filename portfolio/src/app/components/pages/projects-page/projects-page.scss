@@ -1,6 +1,6 @@
 .projects-page {
-  height: calc(100vh - var(--header-height));
-  height: calc(100dvh - var(--header-height));
+  height: calc(100vh - var(--header-height) - var(--footer-height));
+  height: calc(100dvh - var(--header-height) - var(--footer-height));
   min-height: 0;
 }
 
@@ -92,7 +92,7 @@
 @media (max-width: 64rem) {
   .projects-page {
     height: auto;
-    min-height: calc(100dvh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height) - var(--footer-height));
   }
 
   .projects-page__main {
@@ -113,6 +113,7 @@
 @media (max-width: 48rem) {
   .projects-page__main {
     padding-top: var(--page-top-spacing-mobile);
+    padding-bottom: 2rem;
   }
 
   .projects-page__clear-filters {

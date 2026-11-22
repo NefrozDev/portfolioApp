@@ -123,6 +123,8 @@ router-outlet + * {
 
   --container-width: 1280px;
   --header-height: 5rem;
+  // The site footer's height on larger screens, kept free under fixed-height pages.
+  --footer-height: 3rem;
   --page-top-spacing: clamp(1.5rem, 4vh, 3rem);
   --page-top-spacing-mobile: 1.5rem;
 

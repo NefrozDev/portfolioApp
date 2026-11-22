@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { ContactSubmission } from '@common/models/contact.model';
 import { ContactApi } from '../../../services/api/contact-api';
+import { SYNAPSE_PRIVACY_URL } from '../../../services/synapse-account';
 import { ContactLinks } from '../../shared/contact-links/contact-links';
 
 @Component({
@@ -17,6 +18,7 @@ export class ContactPage {
   readonly isSubmitting = signal<boolean>(false);
   readonly submitSuccessMessage = signal<string | null>(null);
   readonly submitErrorMessage = signal<string | null>(null);
+  readonly privacyUrl = SYNAPSE_PRIVACY_URL;
 
   readonly contactForm;
 

@@ -4,6 +4,8 @@ import * as oauth from 'oauth4webapi';
 import {
   BROWSER_NAVIGATION,
   IDENTITY_FETCH,
+  SYNAPSE_PRIVACY_URL,
+  SYNAPSE_TERMS_URL,
   SynapseAccountService,
   safeReturnPath
 } from './synapse-account';
@@ -373,6 +375,13 @@ describe('SynapseAccountService', () => {
 
   it('links the Synapse account page next to the issuer', () => {
     expect(createService().accountUrl).toBe('http://localhost:4300/account');
+  });
+});
+
+describe('Synapse terms links', () => {
+  it('point to the shared terms and their privacy part, next to the issuer', () => {
+    expect(SYNAPSE_TERMS_URL).toBe('http://localhost:4300/terms');
+    expect(SYNAPSE_PRIVACY_URL).toBe('http://localhost:4300/terms#privacy');
   });
 });
 

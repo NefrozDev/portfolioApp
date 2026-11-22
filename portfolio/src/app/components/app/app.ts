@@ -2,13 +2,14 @@ import { Component, ElementRef, afterNextRender, inject, viewChild } from '@angu
 import { RouterOutlet } from '@angular/router';
 import { SiteHeader } from './site-header/site-header';
 import { MobileBottomNav } from './mobile-bottom-nav/mobile-bottom-nav';
+import { SiteFooter } from './site-footer/site-footer';
 import { AppStateService } from '../../services/app-state';
 import { PageSwipeService } from '../../services/page-swipe';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, SiteHeader, MobileBottomNav],
+  imports: [RouterOutlet, SiteHeader, SiteFooter, MobileBottomNav],
   templateUrl: './app.html',
   styleUrls: ['./app.scss']
 })

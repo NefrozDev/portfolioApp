@@ -86,6 +86,7 @@ When working inside a subproject directly:
 - Keep templates, styles, specs, and component TypeScript files together using the existing naming pattern.
 - The header offers an optional sign-in with the Synapse account (the `synapse-auth` identity service shared by Synapse Engineering apps). The portfolio signs in from the browser as the public OpenID Connect client `portfolio` (code flow with PKCE, `oauth4webapi`, loaded on demand) through `services/synapse-account.ts`; the identity service sends the browser back to `/auth/callback` (`sign-in-callback` page, outside the language prefix). Only the username is kept, in `sessionStorage`, until the ID token expires; nothing goes to the portfolio API. `environment.identityIssuer` names the service, and `siteUrl` must match the redirect URI registered in synapse-auth's clients files.
 - `app-account-menu` skips hydration: prerendered pages cannot know who is signed in.
+- The terms of use and privacy policy are shared by every Synapse Engineering app and served by synapse-auth at `/terms` (`SYNAPSE_TERMS_URL` and `SYNAPSE_PRIVACY_URL` in `services/synapse-account.ts`, derived from `environment.identityIssuer`). The site footer (`app-site-footer`, shown with the header) links them, and the contact form links their `#privacy` part under its submit button. On larger screens the experiences and projects pages have a fixed height that leaves `--footer-height` free; on phones the footer clears the bottom navigation.
 
 ## Backend Notes
 

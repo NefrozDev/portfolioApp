@@ -24,6 +24,10 @@
         "back": "Terug naar de site"
       }
     },
+    "footer": {
+      "terms": "Gebruiksvoorwaarden en privacybeleid"
+    },
+    "opensInNewTab": "(opent in een nieuw tabblad)",
     "pageUnderConstruction": "Pagina in aanbouw",
     "seo": {
       "home": "Portfolio van {{ name }}, {{ position }}: werkervaring, projecten en contactgegevens.",
@@ -225,7 +229,12 @@
         "maxlength": "Message cannot exceed 2000 characters."
       },
       "submit": "Verzenden",
-      "submitting": "Verzenden..."
+      "submitting": "Verzenden...",
+      "privacy": {
+        "before": "Uw bericht wordt verwerkt zoals beschreven in het ",
+        "link": "privacybeleid",
+        "after": "."
+      }
     },
     "feedback": {
       "success": "Uw bericht is verzonden.",

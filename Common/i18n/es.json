@@ -24,6 +24,10 @@
         "back": "Volver al sitio"
       }
     },
+    "footer": {
+      "terms": "Condiciones de uso y política de privacidad"
+    },
+    "opensInNewTab": "(se abre en una pestaña nueva)",
     "pageUnderConstruction": "Página en construcción",
     "seo": {
       "home": "Portfolio de {{ name }}, {{ position }}: experiencia profesional, proyectos y datos de contacto.",
@@ -225,7 +229,12 @@
         "maxlength": "Message cannot exceed 2000 characters."
       },
       "submit": "Enviar",
-      "submitting": "Enviando..."
+      "submitting": "Enviando...",
+      "privacy": {
+        "before": "Tu mensaje se trata según se describe en la ",
+        "link": "política de privacidad",
+        "after": "."
+      }
     },
     "feedback": {
       "success": "Your message has been sent.",

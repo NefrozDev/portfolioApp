@@ -8,6 +8,9 @@
   </div>
 </div>
 @if (appState.siteHeaderVisible()) {
+  <app-site-footer
+    [class.app__navigation--arriving]="appState.arrivedFromHome()"
+  ></app-site-footer>
   <app-mobile-bottom-nav
     [class.app__navigation--arriving]="appState.arrivedFromHome()"
   ></app-mobile-bottom-nav>

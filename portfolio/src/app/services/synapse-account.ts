@@ -32,6 +32,17 @@ interface PendingSignIn {
 /** The page the identity service sends the browser back to, with a code. */
 export const SIGN_IN_CALLBACK_PATH = '/auth/callback';
 
+/**
+ * The terms of use and privacy policy shared by every Synapse Engineering
+ * app, served by the identity service next to its issuer.
+ */
+export const SYNAPSE_TERMS_URL = new URL(
+  '/terms',
+  environment.identityIssuer
+).href;
+/** The privacy part of those terms. */
+export const SYNAPSE_PRIVACY_URL = `${SYNAPSE_TERMS_URL}#privacy`;
+
 /** Requests to the identity service; specs answer them without a network. */
 export const IDENTITY_FETCH = new InjectionToken<typeof fetch>(
   'IDENTITY_FETCH',
