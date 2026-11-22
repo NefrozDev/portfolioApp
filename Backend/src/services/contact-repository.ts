@@ -15,10 +15,16 @@ interface StoredContact {
 interface ContactRepository {
   create: (contact: StoredContact) => Promise<string>;
   markEmailSent: (id: string) => Promise<void>;
+  /** Deletes the messages past their retention; resolves to how many. */
+  purgeExpired: () => Promise<number>;
 }
 
 class ContactRepositoryConfigurationError extends Error {}
 class ContactRateLimitError extends Error {}
+
+// The privacy policy shared by every Synapse Engineering app keeps contact
+// messages at most three years after the last exchange.
+const CONTACT_RETENTION_YEARS = 3;
 
 const tableSchemaQuery = `
   CREATE TABLE IF NOT EXISTS contact_messages (
@@ -124,6 +130,23 @@ function createContactRepository(
         'UPDATE contact_messages SET email_sent_at = NOW() WHERE id = $1',
         [id]
       );
+    },
+
+    async purgeExpired(): Promise<number> {
+      const client = getClient();
+      await prepareSchema(client);
+      // A message is the last exchange it records, so its age counts from
+      // created_at. INTERVAL arithmetic follows the calendar (leap years).
+      const rows = await client.query(
+        `
+          DELETE FROM contact_messages
+          WHERE created_at < NOW() - ($1 * INTERVAL '1 year')
+          RETURNING id
+        `,
+        [CONTACT_RETENTION_YEARS]
+      );
+
+      return rows.length;
     }
   };
 }
@@ -131,6 +154,7 @@ function createContactRepository(
 const contactRepository = createContactRepository();
 
 export {
+  CONTACT_RETENTION_YEARS,
   ContactRateLimitError,
   ContactRepositoryConfigurationError,
   contactRepository,

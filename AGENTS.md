@@ -94,6 +94,7 @@ When working inside a subproject directly:
 - API route handlers live under `Backend/src/routes/`.
 - Static or seed-like data lives under `Backend/data/`.
 - Server setup is split between `Backend/app.ts` and `Backend/src/server.ts`.
+- Contact messages are kept at most three years, as the shared privacy policy promises: Vercel Cron calls `GET /api/maintenance/purge-contact-messages` daily (`Backend/vercel.json`), authenticated with `CRON_SECRET`. See the backend README.
 - Keep backend tests next to the route or module they cover using the existing `.spec.ts` pattern.
 
 ## Shared Code Notes

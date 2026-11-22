@@ -13,6 +13,7 @@ function createRepository(overrides: Partial<ContactRepository> = {}): ContactRe
   return {
     create: async () => '19d719d6-14b4-4a20-a087-1046242e2430',
     markEmailSent: async () => {},
+    purgeExpired: async () => 0,
     ...overrides
   };
 }

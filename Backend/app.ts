@@ -6,6 +6,7 @@ import { projectsRouter } from './src/routes/projects.routes';
 import { experiencesRouter } from './src/routes/experiences.routes';
 import { createContactRouter } from './src/routes/contact.routes';
 import { createCvRouter } from './src/routes/cv.routes';
+import { createMaintenanceRouter } from './src/routes/maintenance.routes';
 import { createCvPdf, CvPdfGenerator } from './src/services/cv-pdf';
 import { createCvDocx, CvDocxGenerator } from './src/services/cv-docx';
 import {
@@ -24,6 +25,7 @@ interface AppDependencies {
   getContactIpHash?: (request: Request) => string | undefined;
   generateCvPdf?: CvPdfGenerator;
   generateCvDocx?: CvDocxGenerator;
+  getCronSecret?: () => string | undefined;
 }
 
 function createApp(dependencies: AppDependencies = {}) {
@@ -52,6 +54,12 @@ function createApp(dependencies: AppDependencies = {}) {
     repository,
     ...(dependencies.getContactIpHash
       ? { getIpHash: dependencies.getContactIpHash }
+      : {})
+  }));
+  app.use('/api/maintenance', createMaintenanceRouter({
+    repository,
+    ...(dependencies.getCronSecret
+      ? { getCronSecret: dependencies.getCronSecret }
       : {})
   }));
 

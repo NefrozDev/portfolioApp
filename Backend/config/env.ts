@@ -23,6 +23,16 @@ function getTrustProxyHops(configuredHops = '', isVercel = false): number {
   return isVercel ? 1 : 0;
 }
 
+// Vercel Cron sends it back as `Authorization: Bearer <CRON_SECRET>`. A
+// short one is refused: anyone could then guess it and run the jobs.
+const minimumCronSecretLength = 16;
+
+function getCronSecret(configuredSecret = ''): string | undefined {
+  const secret = configuredSecret.trim();
+
+  return secret.length >= minimumCronSecretLength ? secret : undefined;
+}
+
 const env = {
   port: Number(process.env['PORT']) || 3000,
   isVercel: Boolean(process.env['VERCEL']),
@@ -32,6 +42,14 @@ const env = {
   ),
   hasConfiguredOrigins: Boolean(process.env['ALLOWED_ORIGINS']?.trim()),
   allowedOrigins: getAllowedOrigins(process.env['ALLOWED_ORIGINS']),
+  cronSecret: getCronSecret(process.env['CRON_SECRET']),
 };
 
-export { env, getAllowedOrigins, getTrustProxyHops, productionOrigins };
+export {
+  env,
+  getAllowedOrigins,
+  getCronSecret,
+  getTrustProxyHops,
+  minimumCronSecretLength,
+  productionOrigins,
+};
