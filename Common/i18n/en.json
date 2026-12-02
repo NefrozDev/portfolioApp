@@ -245,25 +245,35 @@
   },
   "data": {
     "projects": {
+      "semver-sage": {
+        "title": "Semver Sage",
+        "shortLabel": "Semver Sage",
+        "description": "Retrieval-augmented assistant that answers questions about 10 JavaScript frameworks for the exact version you use, citing that version's docs page. It indexes 138 docs versions and runs locally with PostgreSQL, pgvector and a local LLM."
+      },
+      "plano": {
+        "title": "Plano",
+        "shortLabel": "Plano",
+        "description": "Full-stack planning application with an agenda, lists, objectives, groups and social features. Angular frontend, NestJS API with persistent cookie sessions in PostgreSQL, deployed with Docker Compose after CI checks."
+      },
+      "synapse-auth": {
+        "title": "Synapse Account",
+        "shortLabel": "Synapse Account",
+        "description": "One account for every Synapse Engineering app: an OpenID Connect provider built with NestJS and oidc-provider, with Angular sign-in and account pages, single sign-out across apps and account deletion notices."
+      },
+      "synapse-structures": {
+        "title": "Synapse Structures",
+        "shortLabel": "Structures",
+        "description": "TypeScript library of data structures and graph algorithms with zero runtime dependencies, published on npm: heaps, AVL tree, trie, LRU cache, union-find and a graph with DFS, BFS and Dijkstra. Every structure is observable and every traversal is a lazy, iterative generator."
+      },
+      "synapse-structures-angular": {
+        "title": "Synapse Structures for Angular",
+        "shortLabel": "Structures Angular",
+        "description": "Angular signals layer for Synapse Structures, published on npm: reactive() wraps any structure so components read it through signals. Standalone and zoneless-compatible, built for Angular 22."
+      },
       "1": {
         "title": "Portfolio App",
         "shortLabel": "Portfolio",
         "description": "Personal portfolio application built with Angular and Node.js."
-      },
-      "2": {
-        "title": "Task Dashboard",
-        "shortLabel": "Dashboard",
-        "description": "Interactive dashboard for managing and visualising tasks."
-      },
-      "3": {
-        "title": "DevOps Monitor",
-        "shortLabel": "DevOps Monitor",
-        "description": "Monitoring-oriented backend project for pipeline supervision, alerting and deployment visibility."
-      },
-      "4": {
-        "title": "Chat Application",
-        "shortLabel": "Chat Application",
-        "description": "Modern messaging interface focused on responsiveness, usability and real-time interactions."
       }
     },
     "experiences": {

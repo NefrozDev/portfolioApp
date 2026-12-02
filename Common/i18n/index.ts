@@ -23,9 +23,54 @@ const PROJECT_METADATA: Array<
   Pick<Project, 'id' | 'category' | 'imageUrl' | 'technologies' | 'tags' | 'sourceUrl' | 'demoUrl' | 'isFeatured'>
 > = [
   {
+    id: 'semver-sage',
+    category: 'ai-data',
+    imageUrl: '/img/projects/semver-sage.png',
+    technologies: ['RAG', 'AI', 'Angular', 'NestJS', 'PostgreSQL', 'Docker', 'Monorepo'],
+    tags: ['architecture', 'documentation', 'performance', 'testing'],
+    sourceUrl: 'https://github.com/NefrozDev/semver-sage',
+    isFeatured: true
+  },
+  {
+    id: 'plano',
+    category: 'fullstack',
+    imageUrl: '/img/projects/plano.png',
+    technologies: ['Angular', 'NestJS', 'PostgreSQL', 'Docker', 'Playwright', 'GitHub Actions'],
+    tags: ['accessibility', 'ci-cd', 'responsive', 'security', 'testing'],
+    sourceUrl: 'https://github.com/NefrozDev/plano',
+    demoUrl: 'https://plano.synapseengineering.dev',
+    isFeatured: true
+  },
+  {
+    id: 'synapse-auth',
+    category: 'backend',
+    imageUrl: '/img/projects/synapse-auth.png',
+    technologies: ['NestJS', 'Angular', 'PostgreSQL', 'Docker', 'Access Control', 'Playwright'],
+    tags: ['accessibility', 'architecture', 'internationalization', 'security', 'testing'],
+    sourceUrl: 'https://github.com/NefrozDev/synapse-auth',
+    demoUrl: 'https://auth.synapseengineering.dev/account'
+  },
+  {
+    id: 'synapse-structures',
+    category: 'backend',
+    imageUrl: '/img/projects/synapse-structures.png',
+    technologies: ['TypeScript', 'Node.js', 'Monorepo', 'GitHub Actions'],
+    tags: ['documentation', 'maintainability', 'performance', 'testing'],
+    sourceUrl: 'https://github.com/NefrozDev/synapse-structures/tree/main/packages/structures'
+  },
+  {
+    id: 'synapse-structures-angular',
+    category: 'frontend',
+    imageUrl: '/img/projects/synapse-structures-angular.png',
+    technologies: ['Angular', 'TypeScript', 'Monorepo'],
+    tags: ['documentation', 'maintainability', 'performance', 'testing'],
+    sourceUrl:
+      'https://github.com/NefrozDev/synapse-structures/tree/main/packages/structures-angular'
+  },
+  {
     id: '1',
     category: 'fullstack',
-    imageUrl: '/assets/images/projects/portfolio-app.png',
+    imageUrl: '/img/projects/portfolio.png',
     technologies: ['Angular', 'TypeScript', 'Node.js', 'Express', 'Feature-based'],
     tags: [
       'accessibility',
@@ -36,59 +81,9 @@ const PROJECT_METADATA: Array<
       'responsive',
       'seo'
     ],
-    sourceUrl: 'https://github.com/example/portfolio-app',
-    demoUrl: 'https://example.com',
+    sourceUrl: 'https://github.com/NefrozDev/portfolioApp',
+    demoUrl: 'https://www.synapseengineering.dev',
     isFeatured: true
-  },
-  {
-    id: '2',
-    category: 'frontend',
-    imageUrl: '/assets/images/projects/task-dashboard.png',
-    technologies: ['Angular', 'SCSS', 'RxJS', 'Feature-based'],
-    tags: [
-      'accessibility',
-      'data-visualization',
-      'design',
-      'performance',
-      'responsive',
-      'testing'
-    ],
-    sourceUrl: 'https://github.com/example/task-dashboard',
-    isFeatured: false
-  },
-  {
-    id: '3',
-    category: 'devops-cloud',
-    imageUrl: '/img/projects/devops-monitor.png',
-    technologies: ['Node.js', 'Docker', 'API'],
-    tags: [
-      'architecture',
-      'ci-cd',
-      'documentation',
-      'observability',
-      'performance',
-      'real-time',
-      'scalability'
-    ],
-    sourceUrl: '#',
-    demoUrl: '#'
-  },
-  {
-    id: '4',
-    category: 'frontend',
-    imageUrl: '/img/projects/chat-application.png',
-    technologies: ['Angular', 'SCSS', 'WebSocket', 'Feature-based'],
-    tags: [
-      'accessibility',
-      'design',
-      'performance',
-      'real-time',
-      'responsive',
-      'security',
-      'testing'
-    ],
-    sourceUrl: '#',
-    demoUrl: '#'
   }
 ];
 

@@ -22,12 +22,30 @@ test('GET /api/projects should return a project list', async () => {
   assert.ok(Array.isArray(firstProject.tags));
   assert.ok(firstProject.tags.length > 0);
 
-  const devOpsProject = response.body.find(
-    (project: { shortLabel: string }) => project.shortLabel === 'DevOps Monitor'
+  const ids = response.body.map((project: { id: string }) => project.id);
+
+  assert.deepEqual(ids, [
+    'semver-sage',
+    'plano',
+    'synapse-auth',
+    'synapse-structures',
+    'synapse-structures-angular',
+    '1'
+  ]);
+
+  const structuresProject = response.body.find(
+    (project: { id: string }) => project.id === 'synapse-structures'
   );
 
-  assert.equal(devOpsProject.category, 'devops-cloud');
-  assert.ok(devOpsProject.tags.includes('observability'));
+  assert.equal(structuresProject.category, 'backend');
+  assert.ok(structuresProject.description.includes('DFS, BFS'));
+  assert.equal(structuresProject.demoUrl, undefined);
+
+  for (const project of response.body as Array<{ sourceUrl?: string; demoUrl?: string }>) {
+    for (const url of [project.sourceUrl, project.demoUrl].filter(Boolean)) {
+      assert.match(url as string, /^https:\/\//);
+    }
+  }
 });
 
 test('GET /api/projects should return localized projects', async () => {
@@ -35,7 +53,7 @@ test('GET /api/projects should return localized projects', async () => {
 
   assert.equal(response.status, 200);
   assert.equal(
-    response.body[0].description,
+    response.body.find((project: { id: string }) => project.id === '1').description,
     'Application de portfolio personnelle construite avec Angular et Node.js.'
   );
 });

@@ -245,25 +245,35 @@
   },
   "data": {
     "projects": {
+      "semver-sage": {
+        "title": "Semver Sage",
+        "shortLabel": "Semver Sage",
+        "description": "Assistente con generazione aumentata dal recupero che risponde a domande su 10 framework JavaScript per la versione esatta che usi, citando la pagina di documentazione di quella versione. Indicizza 138 versioni della documentazione e gira in locale con PostgreSQL, pgvector e un LLM locale."
+      },
+      "plano": {
+        "title": "Plano",
+        "shortLabel": "Plano",
+        "description": "Applicazione di pianificazione full-stack con agenda, liste, obiettivi, gruppi e funzioni social. Frontend Angular, API NestJS con sessioni persistenti tramite cookie in PostgreSQL, distribuita con Docker Compose dopo i controlli della CI."
+      },
+      "synapse-auth": {
+        "title": "Account Synapse",
+        "shortLabel": "Account Synapse",
+        "description": "Un unico account per tutte le app di Synapse Engineering: un provider OpenID Connect realizzato con NestJS e oidc-provider, con pagine di accesso e dell'account in Angular, disconnessione comune a tutte le app e avvisi di eliminazione dell'account."
+      },
+      "synapse-structures": {
+        "title": "Synapse Structures",
+        "shortLabel": "Structures",
+        "description": "Libreria TypeScript di strutture dati e algoritmi sui grafi senza dipendenze a runtime, pubblicata su npm: heap, albero AVL, trie, cache LRU, union-find e un grafo con DFS, BFS e Dijkstra. Ogni struttura è osservabile e ogni visita è un generatore iterativo e pigro."
+      },
+      "synapse-structures-angular": {
+        "title": "Synapse Structures per Angular",
+        "shortLabel": "Structures Angular",
+        "description": "Livello di signals Angular per Synapse Structures, pubblicato su npm: reactive() avvolge qualsiasi struttura perché i componenti la leggano tramite signals. Standalone e compatibile con zoneless, realizzato per Angular 22."
+      },
       "1": {
         "title": "Portfolio App",
         "shortLabel": "Portfolio",
         "description": "Personal portfolio application built with Angular and Node.js."
-      },
-      "2": {
-        "title": "Task Dashboard",
-        "shortLabel": "Dashboard",
-        "description": "Interactive dashboard for managing and visualising tasks."
-      },
-      "3": {
-        "title": "DevOps Monitor",
-        "shortLabel": "DevOps Monitor",
-        "description": "Monitoring-oriented backend project for pipeline supervision, alerting and deployment visibility."
-      },
-      "4": {
-        "title": "Chat Application",
-        "shortLabel": "Chat Application",
-        "description": "Modern messaging interface focused on responsiveness, usability and real-time interactions."
       }
     },
     "experiences": {

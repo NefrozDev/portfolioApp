@@ -245,25 +245,35 @@
   },
   "data": {
     "projects": {
+      "semver-sage": {
+        "title": "Semver Sage",
+        "shortLabel": "Semver Sage",
+        "description": "Assistant à génération augmentée par récupération qui répond aux questions sur 10 frameworks JavaScript pour la version exacte que tu utilises, en citant la page de documentation de cette version. Il indexe 138 versions de documentation et tourne en local avec PostgreSQL, pgvector et un LLM local."
+      },
+      "plano": {
+        "title": "Plano",
+        "shortLabel": "Plano",
+        "description": "Application de planification full-stack avec agenda, listes, objectifs, groupes et fonctions sociales. Frontend Angular, API NestJS avec sessions persistantes par cookie dans PostgreSQL, déployée avec Docker Compose après les vérifications de la CI."
+      },
+      "synapse-auth": {
+        "title": "Compte Synapse",
+        "shortLabel": "Compte Synapse",
+        "description": "Un seul compte pour toutes les apps Synapse Engineering : un fournisseur OpenID Connect construit avec NestJS et oidc-provider, avec des pages de connexion et de compte en Angular, une déconnexion commune à toutes les apps et des avis de suppression de compte."
+      },
+      "synapse-structures": {
+        "title": "Synapse Structures",
+        "shortLabel": "Structures",
+        "description": "Bibliothèque TypeScript de structures de données et d'algorithmes de graphe sans dépendance à l'exécution, publiée sur npm : tas, arbre AVL, trie, cache LRU, union-find et un graphe avec DFS, BFS et Dijkstra. Chaque structure est observable et chaque parcours est un générateur itératif et paresseux."
+      },
+      "synapse-structures-angular": {
+        "title": "Synapse Structures pour Angular",
+        "shortLabel": "Structures Angular",
+        "description": "Couche de signals Angular pour Synapse Structures, publiée sur npm : reactive() enveloppe n'importe quelle structure pour que les composants la lisent via des signals. Standalone et compatible zoneless, conçue pour Angular 22."
+      },
       "1": {
         "title": "Portfolio App",
         "shortLabel": "Portfolio",
         "description": "Application de portfolio personnelle construite avec Angular et Node.js."
-      },
-      "2": {
-        "title": "Task Dashboard",
-        "shortLabel": "Dashboard",
-        "description": "Interactive dashboard for managing and visualising tasks."
-      },
-      "3": {
-        "title": "DevOps Monitor",
-        "shortLabel": "DevOps Monitor",
-        "description": "Monitoring-oriented backend project for pipeline supervision, alerting and deployment visibility."
-      },
-      "4": {
-        "title": "Chat Application",
-        "shortLabel": "Chat Application",
-        "description": "Modern messaging interface focused on responsiveness, usability and real-time interactions."
       }
     },
     "experiences": {
