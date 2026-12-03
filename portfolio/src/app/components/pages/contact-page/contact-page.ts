@@ -54,6 +54,31 @@ export class ContactPage {
     };
   }
 
+  /** The translation key of the field's error once it has been touched, or null. */
+  nameError(): string | null {
+    return this.errorKey('name', ['required', 'maxlength']);
+  }
+
+  emailError(): string | null {
+    return this.errorKey('email', ['email']);
+  }
+
+  messageError(): string | null {
+    return this.errorKey('message', ['required', 'maxlength']);
+  }
+
+  private errorKey(field: 'name' | 'email' | 'message', errors: string[]): string | null {
+    const control = this.contactForm.get(field);
+    if (!control?.touched) {
+      return null;
+    }
+    const error = errors.find((name) => control.hasError(name));
+    if (!error) {
+      return null;
+    }
+    return `contact.form.${field}.${error === 'email' ? 'invalid' : error}`;
+  }
+
   get nameControl() {
     return this.contactForm.get('name');
   }

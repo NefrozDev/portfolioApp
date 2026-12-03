@@ -217,20 +217,20 @@
     },
     "form": {
       "name": {
-        "placeholder": "Naam",
+        "label": "Naam",
         "required": "Naam is verplicht.",
         "maxlength": "Name cannot exceed 100 characters."
       },
       "email": {
-        "placeholder": "E-mailadres",
+        "label": "E-mailadres",
         "required": "Email address is required.",
         "invalid": "Email address is invalid."
       },
       "phone": {
-        "placeholder": "Telefoonnummer"
+        "label": "Telefoonnummer"
       },
       "message": {
-        "placeholder": "Bericht",
+        "label": "Bericht",
         "required": "Bericht is verplicht.",
         "maxlength": "Message cannot exceed 2000 characters."
       },
@@ -240,7 +240,8 @@
         "before": "Uw bericht wordt verwerkt zoals beschreven in het ",
         "link": "privacybeleid",
         "after": "."
-      }
+      },
+      "required": "verplicht"
     },
     "feedback": {
       "success": "Uw bericht is verzonden.",

@@ -159,88 +159,86 @@ describe('ContactPage', () => {
     });
   });
 
-  it('should require only the name and message fields', () => {
+  it('should require only the name and message fields, with errors linked to them (WCAG 3.3.1)', () => {
     spyOn(console, 'warn');
 
     component.onSubmit();
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    const nameInput = host.querySelector<HTMLInputElement>(
-      'input[formControlName="name"]'
-    );
-    const emailInput = host.querySelector<HTMLInputElement>(
-      'input[formControlName="email"]'
-    );
-    const phoneInput = host.querySelector<HTMLInputElement>(
-      'input[formControlName="phone"]'
-    );
-    const messageTextarea = host.querySelector<HTMLTextAreaElement>(
-      'textarea[formControlName="message"]'
-    );
+    const field = (id: string) => host.querySelector<HTMLElement>(`#${id}`) as HTMLElement;
 
-    expect(nameInput?.placeholder).toBe('Name is required.');
-    expect(emailInput?.placeholder).toBe('Email');
-    expect(phoneInput?.placeholder).toBe('Phone');
-    expect(messageTextarea?.placeholder).toBe('Message is required.');
-
-    expect(
-      nameInput?.classList.contains('contact-page__field--invalid')
-    ).toBeTrue();
-    expect(
-      emailInput?.classList.contains('contact-page__field--invalid')
-    ).toBeFalse();
-    expect(
-      messageTextarea?.classList.contains('contact-page__field--invalid')
-    ).toBeTrue();
-
-    expect(host.textContent).not.toContain('Name is required.');
-    expect(host.textContent).not.toContain('Email address is required.');
-    expect(host.textContent).not.toContain('Message is required.');
+    for (const [id, message] of [
+      ['contact-name', 'Name is required.'],
+      ['contact-message', 'Message is required.']
+    ]) {
+      expect(field(id).getAttribute('aria-invalid')).withContext(id).toBe('true');
+      expect(field(id).getAttribute('aria-describedby')).withContext(id).toBe(`${id}-error`);
+      expect(field(id).classList.contains('contact-page__field--invalid')).toBeTrue();
+      expect(field(`${id}-error`).textContent?.trim()).toBe(message);
+    }
+    for (const id of ['contact-email', 'contact-phone']) {
+      expect(field(id).hasAttribute('aria-invalid')).withContext(id).toBeFalse();
+      expect(field(id).hasAttribute('aria-describedby')).withContext(id).toBeFalse();
+    }
+    expect(host.querySelector('#contact-email-error')).toBeNull();
+    expect(contactApi.sendMessage).not.toHaveBeenCalled();
   });
 
-  it('should translate placeholders when the selected language changes', () => {
-    const translateService = TestBed.inject(TranslateService);
+  it('should mark the required fields for assistive technology and in their labels', () => {
+    const host = fixture.nativeElement as HTMLElement;
 
-    translateService.use(AppLanguage.FR).subscribe();
+    expect(host.querySelector('#contact-name')?.getAttribute('aria-required')).toBe('true');
+    expect(host.querySelector('#contact-message')?.getAttribute('aria-required')).toBe('true');
+    expect(host.querySelector('#contact-email')?.hasAttribute('aria-required')).toBeFalse();
+    expect(host.querySelector('#contact-phone')?.hasAttribute('aria-required')).toBeFalse();
+  });
+
+  it('should say when a field is too long, and stop saying it once fixed', () => {
+    component.nameControl?.setValue('A'.repeat(101));
+    component.nameControl?.markAsTouched();
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('#contact-name-error')?.textContent?.trim()).toBe(
+      'Name cannot exceed 100 characters.'
+    );
 
-    expect(
-      host.querySelector<HTMLInputElement>('input[formControlName="name"]')
-        ?.placeholder
-    ).toBe('Nom');
-    expect(
-      host.querySelector<HTMLInputElement>('input[formControlName="email"]')
-        ?.placeholder
-    ).toBe('E-mail');
-    expect(
-      host.querySelector<HTMLInputElement>('input[formControlName="phone"]')
-        ?.placeholder
-    ).toBe('Téléphone');
-    expect(
-      host.querySelector<HTMLTextAreaElement>(
-        'textarea[formControlName="message"]'
-      )?.placeholder
-    ).toBe('Message');
-    expect(
-      host.querySelector<HTMLButtonElement>('.contact-page__submit')?.textContent?.trim()
-    ).toBe('Envoyer');
+    component.nameControl?.setValue('Ada');
+    fixture.detectChanges();
 
+    expect(host.querySelector('#contact-name-error')).toBeNull();
+    expect(host.querySelector('#contact-name')?.hasAttribute('aria-invalid')).toBeFalse();
+  });
+
+  it('should translate the labels and errors when the selected language changes', () => {
+    const translateService = TestBed.inject(TranslateService);
+
+    translateService.use(AppLanguage.FR).subscribe();
     component.nameControl?.markAsTouched();
     component.messageControl?.markAsTouched();
     fixture.detectChanges();
 
+    const host = fixture.nativeElement as HTMLElement;
+    const labels = Array.from(host.querySelectorAll('.contact-page__label')).map((label) =>
+      label.textContent?.replace(/\s+/g, ' ').trim()
+    );
+
+    expect(labels).toEqual([
+      'Nom (obligatoire)',
+      'E-mail',
+      'Téléphone',
+      'Message (obligatoire)'
+    ]);
+    expect(host.querySelector('#contact-name-error')?.textContent?.trim()).toBe(
+      'Le nom est requis.'
+    );
+    expect(host.querySelector('#contact-message-error')?.textContent?.trim()).toBe(
+      'Le message est requis.'
+    );
     expect(
-      host.querySelector<HTMLInputElement>('input[formControlName="name"]')
-        ?.placeholder
-    ).toBe('Le nom est requis.');
-    expect(
-      host.querySelector<HTMLTextAreaElement>(
-        'textarea[formControlName="message"]'
-      )?.placeholder
-    ).toBe('Le message est requis.');
+      host.querySelector<HTMLButtonElement>('.contact-page__submit')?.textContent?.trim()
+    ).toBe('Envoyer');
   });
 
   it('should place the optional phone field to the right of email', () => {
@@ -255,7 +253,7 @@ describe('ContactPage', () => {
     ]);
   });
 
-  it('should left-align the form field text and placeholders', () => {
+  it('should left-align the form field text', () => {
     const host = fixture.nativeElement as HTMLElement;
     const fields = host.querySelectorAll<HTMLElement>(
       '.contact-page__input, .contact-page__textarea'
@@ -280,36 +278,44 @@ describe('ContactPage', () => {
       expect(field.labels?.length).withContext(field.id).toBe(1);
     });
     expect(
-      fields.slice(0, 4).map((field) => field.labels?.[0].textContent?.trim())
-    ).toEqual(['Name', 'Email', 'Phone', 'Message']);
+      fields
+        .slice(0, 4)
+        .map((field) => field.labels?.[0].textContent?.replace(/\s+/g, ' ').trim())
+    ).toEqual(['Name (required)', 'Email', 'Phone', 'Message (required)']);
   });
 
-  it('should show invalid email feedback inside the email field', () => {
+  it('should show the labels instead of placeholders, so they stay while typing (WCAG 3.3.2)', () => {
+    const host = fixture.nativeElement as HTMLElement;
+
+    host.querySelectorAll<HTMLElement>('.contact-page__label').forEach((label) => {
+      expect(label.classList.contains('sr-only')).toBeFalse();
+      expect(label.getBoundingClientRect().height).toBeGreaterThan(0);
+    });
+    host
+      .querySelectorAll<HTMLInputElement>('.contact-page__input, .contact-page__textarea')
+      .forEach((field) => expect(field.placeholder).toBe(''));
+  });
+
+  it('should let browsers fill in the name, e-mail address and phone (WCAG 1.3.5)', () => {
+    const host = fixture.nativeElement as HTMLElement;
+
+    expect(host.querySelector('#contact-name')?.getAttribute('autocomplete')).toBe('name');
+    expect(host.querySelector('#contact-email')?.getAttribute('autocomplete')).toBe('email');
+    expect(host.querySelector('#contact-phone')?.getAttribute('autocomplete')).toBe('tel');
+  });
+
+  it('should show invalid email feedback under the email field, linked to it', () => {
     component.emailControl?.setValue('not-an-email');
     component.emailControl?.markAsTouched();
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    const emailInput = host.querySelector<HTMLInputElement>(
-      'input[formControlName="email"]'
-    );
-    const inlineMessage = host.querySelector<HTMLElement>(
-      '#contact-email-inline-error'
-    );
+    const emailInput = host.querySelector<HTMLInputElement>('#contact-email');
 
-    expect(emailInput?.placeholder).toBe('Email');
-    expect(
-      emailInput?.classList.contains('contact-page__field--invalid')
-    ).toBeTrue();
-    expect(
-      emailInput?.classList.contains(
-        'contact-page__input--with-inline-message'
-      )
-    ).toBeTrue();
-    expect(emailInput?.getAttribute('aria-describedby')).toBe(
-      'contact-email-inline-error'
-    );
-    expect(inlineMessage?.textContent?.trim()).toBe(
+    expect(emailInput?.classList.contains('contact-page__field--invalid')).toBeTrue();
+    expect(emailInput?.getAttribute('aria-invalid')).toBe('true');
+    expect(emailInput?.getAttribute('aria-describedby')).toBe('contact-email-error');
+    expect(host.querySelector('#contact-email-error')?.textContent?.trim()).toBe(
       'Email address is invalid.'
     );
   });

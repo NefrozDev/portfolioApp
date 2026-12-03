@@ -16,100 +16,89 @@
         [formGroup]="contactForm"
         (ngSubmit)="onSubmit()"
       >
-        <label class="sr-only" for="contact-name">
-          {{ 'contact.form.name.placeholder' | translate }}
-        </label>
-        <input
-          id="contact-name"
-          class="contact-page__input form-control"
-          [class.contact-page__field--invalid]="
-            nameControl?.touched && nameControl?.hasError('required')
-          "
-          type="text"
-          formControlName="name"
-          [placeholder]="
-            (nameControl?.touched && nameControl?.hasError('required')
-              ? 'contact.form.name.required'
-              : 'contact.form.name.placeholder'
-            ) | translate
-          "
-        />
-
-        @if (nameControl?.touched && nameControl?.errors?.['maxlength']) {
-          <p class="contact-page__feedback contact-page__feedback--error">
-            {{ 'contact.form.name.maxlength' | translate }}
-          </p>
-        }
+        <div class="contact-page__field">
+          <label class="contact-page__label" for="contact-name">
+            {{ 'contact.form.name.label' | translate }}
+            <span class="contact-page__required">
+              ({{ 'contact.form.required' | translate }})
+            </span>
+          </label>
+          <input
+            id="contact-name"
+            class="contact-page__input form-control"
+            [class.contact-page__field--invalid]="nameError()"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            aria-required="true"
+            [attr.aria-invalid]="nameError() ? 'true' : null"
+            [attr.aria-describedby]="nameError() ? 'contact-name-error' : null"
+          />
+          @if (nameError(); as error) {
+            <p id="contact-name-error" class="contact-page__feedback contact-page__feedback--error">
+              {{ error | translate }}
+            </p>
+          }
+        </div>
 
         <div class="contact-page__contact-row">
           <div class="contact-page__field">
-            <label class="sr-only" for="contact-email">
-              {{ 'contact.form.email.placeholder' | translate }}
+            <label class="contact-page__label" for="contact-email">
+              {{ 'contact.form.email.label' | translate }}
             </label>
             <input
               id="contact-email"
               class="contact-page__input form-control"
-              [class.contact-page__field--invalid]="
-                emailControl?.touched && emailControl?.hasError('email')
-              "
-              [class.contact-page__input--with-inline-message]="
-                emailControl?.touched && emailControl?.hasError('email')
-              "
+              [class.contact-page__field--invalid]="emailError()"
               type="email"
               formControlName="email"
-              [attr.aria-describedby]="
-                emailControl?.touched && emailControl?.hasError('email')
-                  ? 'contact-email-inline-error'
-                  : null
-              "
-              [placeholder]="'contact.form.email.placeholder' | translate"
+              autocomplete="email"
+              [attr.aria-invalid]="emailError() ? 'true' : null"
+              [attr.aria-describedby]="emailError() ? 'contact-email-error' : null"
             />
-
-            @if (emailControl?.touched && emailControl?.errors?.['email']) {
-              <span
-                id="contact-email-inline-error"
-                class="contact-page__field-message"
-              >
-                {{ 'contact.form.email.invalid' | translate }}
-              </span>
+            @if (emailError(); as error) {
+              <p id="contact-email-error" class="contact-page__feedback contact-page__feedback--error">
+                {{ error | translate }}
+              </p>
             }
           </div>
 
-          <label class="sr-only" for="contact-phone">
-            {{ 'contact.form.phone.placeholder' | translate }}
-          </label>
-          <input
-            id="contact-phone"
-            class="contact-page__input form-control"
-            type="tel"
-            formControlName="phone"
-            [placeholder]="'contact.form.phone.placeholder' | translate"
-          />
+          <div class="contact-page__field">
+            <label class="contact-page__label" for="contact-phone">
+              {{ 'contact.form.phone.label' | translate }}
+            </label>
+            <input
+              id="contact-phone"
+              class="contact-page__input form-control"
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+            />
+          </div>
         </div>
 
-        <label class="sr-only" for="contact-message">
-          {{ 'contact.form.message.placeholder' | translate }}
-        </label>
-        <textarea
-          id="contact-message"
-          class="contact-page__textarea form-control"
-          [class.contact-page__field--invalid]="
-            messageControl?.touched && messageControl?.hasError('required')
-          "
-          formControlName="message"
-          [placeholder]="
-            (messageControl?.touched && messageControl?.hasError('required')
-              ? 'contact.form.message.required'
-              : 'contact.form.message.placeholder'
-            ) | translate
-          "
-        ></textarea>
-
-        @if (messageControl?.touched && messageControl?.errors?.['maxlength']) {
-          <p class="contact-page__feedback contact-page__feedback--error">
-            {{ 'contact.form.message.maxlength' | translate }}
-          </p>
-        }
+        <div class="contact-page__field">
+          <label class="contact-page__label" for="contact-message">
+            {{ 'contact.form.message.label' | translate }}
+            <span class="contact-page__required">
+              ({{ 'contact.form.required' | translate }})
+            </span>
+          </label>
+          <textarea
+            id="contact-message"
+            class="contact-page__textarea form-control"
+            [class.contact-page__field--invalid]="messageError()"
+            formControlName="message"
+            aria-required="true"
+            [attr.aria-invalid]="messageError() ? 'true' : null"
+            [attr.aria-describedby]="messageError() ? 'contact-message-error' : null"
+          ></textarea>
+          @if (messageError(); as error) {
+            <p id="contact-message-error" class="contact-page__feedback contact-page__feedback--error">
+              {{ error | translate }}
+            </p>
+          }
+        </div>
 
         <!-- Always in the page, so screen readers announce what appears in them (WCAG 4.1.3). -->
         <div class="contact-page__result" role="status">

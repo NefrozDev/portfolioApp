@@ -217,20 +217,20 @@
     },
     "form": {
       "name": {
-        "placeholder": "Name",
+        "label": "Name",
         "required": "Der Name ist erforderlich.",
         "maxlength": "Name cannot exceed 100 characters."
       },
       "email": {
-        "placeholder": "E-Mail",
+        "label": "E-Mail",
         "required": "Email address is required.",
         "invalid": "Email address is invalid."
       },
       "phone": {
-        "placeholder": "Telefonnummer"
+        "label": "Telefonnummer"
       },
       "message": {
-        "placeholder": "Nachricht",
+        "label": "Nachricht",
         "required": "Die Nachricht ist erforderlich.",
         "maxlength": "Message cannot exceed 2000 characters."
       },
@@ -240,7 +240,8 @@
         "before": "Ihre Nachricht wird gemäß der ",
         "link": "Datenschutzerklärung",
         "after": " verarbeitet."
-      }
+      },
+      "required": "erforderlich"
     },
     "feedback": {
       "success": "Your message has been sent.",

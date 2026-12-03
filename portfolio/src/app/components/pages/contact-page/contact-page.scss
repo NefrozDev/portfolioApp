@@ -117,7 +117,22 @@
 }
 
 .contact-page__field {
-  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+// Labels stay visible while typing, unlike a placeholder (WCAG 3.3.2).
+.contact-page__label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.contact-page__required {
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 .contact-page__contact-row {
@@ -130,10 +145,6 @@
   min-height: 3.5rem;
 }
 
-.contact-page__input--with-inline-message {
-  padding-right: min(13rem, 48%);
-}
-
 .contact-page__textarea {
   min-height: clamp(7rem, 16vh, 10rem);
   resize: none;
@@ -144,12 +155,8 @@
   border-color: rgba(248, 113, 113, 0.72);
   background: rgba(255, 255, 255, 0.08);
   box-shadow: none;
-  animation: contact-page-invalid-border-flash 1.6s ease-in-out infinite;
-}
-
-.contact-page__input.contact-page__field--invalid::placeholder,
-.contact-page__textarea.contact-page__field--invalid::placeholder {
-  color: rgba(254, 202, 202, 0.78);
+  // Three flashes, 4.8s in all: motion that starts on its own ends within 5 seconds (2.2.2).
+  animation: contact-page-invalid-border-flash 1.6s ease-in-out 3;
 }
 
 .contact-page__input.contact-page__field--invalid:focus,
@@ -159,21 +166,19 @@
   box-shadow: none;
 }
 
-.contact-page__field-message {
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  max-width: min(12rem, 42%);
-  transform: translateY(-50%);
-  color: rgba(254, 202, 202, 0.9);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1;
-  overflow: hidden;
-  pointer-events: none;
-  text-align: right;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.contact-page__feedback {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.contact-page__feedback--error {
+  color: #fecaca;
+}
+
+.contact-page__feedback--success {
+  color: #86efac;
 }
 
 .contact-page__submit {
