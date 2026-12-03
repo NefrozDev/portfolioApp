@@ -6,7 +6,7 @@
       "projects": "Projects",
       "contact": "Contact",
       "cv": "CV",
-      "downloadCv": "Lebenslauf herunterladen"
+      "downloadCv": "CV herunterladen"
     },
     "language": "Language",
     "account": {
@@ -192,7 +192,7 @@
     "toggleDetails": "Toggle experience details",
     "viewProfile": "{{company}}-Profil ansehen",
     "profileTitle": "Profil",
-    "viewRecommendationLetter": "Empfehlungsschreiben ansehen",
+    "viewRecommendationLetter": "Empfehlung ansehen",
     "recommendationLetterTitle": "Empfehlung",
     "closeRecommendationLetter": "Empfehlungsschreiben schließen",
     "openRecommendationLetter": "PDF in einem neuen Tab öffnen",
