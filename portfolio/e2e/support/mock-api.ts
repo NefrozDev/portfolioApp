@@ -19,6 +19,8 @@ export async function mockApi(
         'synapse-account-user',
         JSON.stringify({
           username: 'Nefroz',
+          name: 'Steven De Moor',
+          email: 'visitor@example.com',
           expiresAt: Date.now() + 3_600_000
         })
       )

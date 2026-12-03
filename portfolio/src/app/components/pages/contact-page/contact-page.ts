@@ -4,7 +4,10 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { ContactSubmission } from '@common/models/contact.model';
 import { ContactApi } from '../../../services/api/contact-api';
-import { SYNAPSE_PRIVACY_URL } from '../../../services/synapse-account';
+import {
+  SYNAPSE_PRIVACY_URL,
+  SynapseAccountService
+} from '../../../services/synapse-account';
 import { ContactLinks } from '../../shared/contact-links/contact-links';
 
 @Component({
@@ -24,11 +27,13 @@ export class ContactPage {
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly contactApi: ContactApi
+    private readonly contactApi: ContactApi,
+    private readonly synapseAccount: SynapseAccountService
   ) {
+    const sender = this.signedInSender();
     this.contactForm = this.formBuilder.group({
-      name: ['', [Validators.required, Validators.maxLength(100)]],
-      email: ['', [Validators.email]],
+      name: [sender.name, [Validators.required, Validators.maxLength(100)]],
+      email: [sender.email, [Validators.email]],
       phone: [''],
       message: ['', [Validators.required, Validators.maxLength(2000)]],
       website: ['']
@@ -38,6 +43,15 @@ export class ContactPage {
       this.submitSuccessMessage.set(null);
       this.submitErrorMessage.set(null);
     });
+  }
+
+  /** The signed-in person's name and e-mail address, still editable. */
+  private signedInSender(): { name: string; email: string } {
+    const user = this.synapseAccount.user();
+    return {
+      name: (user?.name ?? '').slice(0, 100),
+      email: user?.email ?? ''
+    };
   }
 
   get nameControl() {
@@ -83,8 +97,7 @@ export class ContactPage {
       this.contactApi.sendMessage(payload).subscribe({
         next: () => {
           this.contactForm.reset({
-            name: '',
-            email: '',
+            ...this.signedInSender(),
             phone: '',
             message: '',
             website: ''

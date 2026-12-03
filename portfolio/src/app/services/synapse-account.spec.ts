@@ -86,7 +86,13 @@ describe('SynapseAccountService', () => {
         access_token: 'at',
         token_type: 'Bearer',
         expires_in: 3600,
-        id_token: idToken({ nonce })
+        id_token: idToken({
+          nonce,
+          name: 'Ada Lovelace',
+          email: 'ada@example.com',
+          email_verified: true,
+          locale: 'en'
+        })
       });
     fetchSpy = jasmine
       .createSpy<typeof fetch>('fetch')
@@ -136,7 +142,7 @@ describe('SynapseAccountService', () => {
         client_id: 'portfolio',
         redirect_uri: `${SITE}/auth/callback`,
         response_type: 'code',
-        scope: 'openid profile',
+        scope: 'openid profile email',
         state: saved.state,
         nonce: saved.nonce,
         code_challenge: await oauth.calculatePKCECodeChallenge(
@@ -175,7 +181,7 @@ describe('SynapseAccountService', () => {
       return pending();
     }
 
-    it('exchanges the code from the browser, without a secret, and keeps only the username', async () => {
+    it('exchanges the code from the browser, without a secret, and keeps only the username, name and e-mail address', async () => {
       const service = createService();
       const { state, codeVerifier } = await startSignIn(service);
 
@@ -187,6 +193,14 @@ describe('SynapseAccountService', () => {
       expect(service.user()?.username).toBe('ada');
       expect(JSON.parse(sessionStorage.getItem(USER_KEY) ?? '{}')).toEqual({
         username: 'ada',
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
+        expiresAt: jasmine.any(Number)
+      });
+      expect(service.user()).toEqual({
+        username: 'ada',
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
         expiresAt: jasmine.any(Number)
       });
       expect(sessionStorage.getItem(PENDING_KEY)).toBeNull();
@@ -203,6 +217,44 @@ describe('SynapseAccountService', () => {
         client_id: 'portfolio'
       });
       expect(new Headers(init.headers).has('authorization')).toBeFalse();
+    });
+
+    async function signInWith(claims: Record<string, unknown>) {
+      tokenResponse = () =>
+        json({
+          access_token: 'at',
+          token_type: 'Bearer',
+          id_token: idToken({ nonce, ...claims })
+        });
+      const service = createService();
+      const { state } = await startSignIn(service);
+      const result = await service.completeSignIn(
+        new URL(`${SITE}/auth/callback?code=c0de&state=${state}`)
+      );
+      return { service, result };
+    }
+
+    it('builds the name from the given and family names when the token has no full name', async () => {
+      const { service } = await signInWith({
+        given_name: ' Ada ',
+        family_name: 'Lovelace'
+      });
+
+      expect(service.user()?.name).toBe('Ada Lovelace');
+    });
+
+    it('signs in without a name or e-mail address when the token has none', async () => {
+      const { service, result } = await signInWith({ name: '   ', email: 42 });
+
+      expect(result.ok).toBeTrue();
+      expect(service.user()).toEqual({
+        username: 'ada',
+        expiresAt: jasmine.any(Number)
+      });
+      expect(Object.keys(JSON.parse(sessionStorage.getItem(USER_KEY) ?? '{}'))).toEqual([
+        'username',
+        'expiresAt'
+      ]);
     });
 
     it('says the sign-in was cancelled when the person went back, without asking for tokens', async () => {
@@ -325,6 +377,30 @@ describe('SynapseAccountService', () => {
 
       jasmine.clock().tick(60_000);
       expect(service.user()).toBeNull();
+      expect(sessionStorage.getItem(USER_KEY)).toBeNull();
+    });
+
+    it('is restored with the name and e-mail address it was kept with', () => {
+      jasmine.clock().mockDate(new Date(2026, 10, 8, 12, 0, 0));
+      const user = {
+        username: 'ada',
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
+        expiresAt: Date.now() + 60_000
+      };
+      sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+
+      expect(createService().user()).toEqual(user);
+    });
+
+    it('is dropped when the name or e-mail address it was kept with is not text', () => {
+      jasmine.clock().mockDate(new Date(2026, 10, 8, 12, 0, 0));
+      sessionStorage.setItem(
+        USER_KEY,
+        JSON.stringify({ username: 'ada', email: {}, expiresAt: Date.now() + 60_000 })
+      );
+
+      expect(createService().user()).toBeNull();
       expect(sessionStorage.getItem(USER_KEY)).toBeNull();
     });
 

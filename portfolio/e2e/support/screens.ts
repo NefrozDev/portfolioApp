@@ -30,6 +30,16 @@ export const screens: Screen[] = [
     mock: { signedIn: true }
   },
   {
+    name: 'en contact, signed in',
+    url: '/en/contact',
+    mock: { signedIn: true },
+    act: async (page) => {
+      // The form shows the account's name and e-mail address, ready to edit.
+      await expect(page.locator('#contact-name')).toHaveValue('Steven De Moor');
+      await expect(page.locator('#contact-email')).toHaveValue('visitor@example.com');
+    }
+  },
+  {
     name: 'en contact with errors',
     url: '/en/contact',
     act: async (page) => {

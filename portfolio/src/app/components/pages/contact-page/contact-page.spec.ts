@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 import { AppLanguage } from '@common/enums/app-language.enum';
 import { APP_TRANSLATIONS } from '@common/i18n';
 import { ContactApi } from '../../../services/api/contact-api';
+import { SynapseAccountService } from '../../../services/synapse-account';
 import { provideTestI18n } from '../../../testing/provide-test-i18n';
 import { ContactPage } from './contact-page';
 
@@ -339,6 +340,87 @@ describe('ContactPage', () => {
       phone: '',
       message: '',
       website: ''
+    });
+  });
+
+  describe('signed in with the Synapse account', () => {
+    let account: SynapseAccountService;
+
+    function signIn(user: { name?: string; email?: string }): ContactPage {
+      account.user.set({ username: 'ada', expiresAt: Date.now() + 3_600_000, ...user });
+      const signedInFixture = TestBed.createComponent(ContactPage);
+      signedInFixture.detectChanges();
+      fixture = signedInFixture;
+      return signedInFixture.componentInstance;
+    }
+
+    beforeEach(() => {
+      account = TestBed.inject(SynapseAccountService);
+    });
+
+    afterEach(() => {
+      account.user.set(null);
+    });
+
+    it('should fill in the name and e-mail address and leave the rest empty', () => {
+      const page = signIn({ name: 'Ada Lovelace', email: 'ada@example.com' });
+
+      expect(page.contactForm.getRawValue()).toEqual({
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
+        phone: '',
+        message: '',
+        website: ''
+      });
+      const nameInput = fixture.nativeElement.querySelector('#contact-name') as HTMLInputElement;
+      const emailInput = fixture.nativeElement.querySelector('#contact-email') as HTMLInputElement;
+      expect(nameInput.value).toBe('Ada Lovelace');
+      expect(emailInput.value).toBe('ada@example.com');
+      expect(contactApi.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it('should let the person change the prefilled details before sending', () => {
+      const page = signIn({ name: 'Ada Lovelace', email: 'ada@example.com' });
+      page.contactForm.patchValue({ email: 'other@example.com', message: 'Hello' });
+
+      page.onSubmit();
+
+      expect(contactApi.sendMessage).toHaveBeenCalledOnceWith({
+        name: 'Ada Lovelace',
+        email: 'other@example.com',
+        message: 'Hello'
+      });
+    });
+
+    it('should fill them in again after a message is sent', () => {
+      const page = signIn({ name: 'Ada Lovelace', email: 'ada@example.com' });
+      page.contactForm.patchValue({ phone: '+32 123', message: 'Hello' });
+
+      page.onSubmit();
+
+      expect(page.submitSuccessMessage()).toBe('contact.feedback.success');
+      expect(page.contactForm.getRawValue()).toEqual({
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
+        phone: '',
+        message: '',
+        website: ''
+      });
+    });
+
+    it('should leave a field empty when the account does not provide it', () => {
+      const page = signIn({ email: 'ada@example.com' });
+
+      expect(page.nameControl?.value).toBe('');
+      expect(page.emailControl?.value).toBe('ada@example.com');
+      expect(page.nameControl?.touched).toBeFalse();
+    });
+
+    it('should cut a name longer than the form accepts', () => {
+      const page = signIn({ name: 'A'.repeat(150) });
+
+      expect(page.nameControl?.value).toBe('A'.repeat(100));
+      expect(page.nameControl?.valid).toBeTrue();
     });
   });
 

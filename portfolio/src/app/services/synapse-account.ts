@@ -14,6 +14,10 @@ import { environment } from '../../environments/environment';
 /** Who is signed in with their Synapse account, until the ID token expires. */
 export interface SynapseUser {
   username: string;
+  /** Full name from the ID token, used to fill in the contact form. */
+  name?: string;
+  /** E-mail address from the ID token, used to fill in the contact form. */
+  email?: string;
   /** Epoch milliseconds. */
   expiresAt: number;
 }
@@ -97,7 +101,27 @@ function isSynapseUser(value: unknown): value is SynapseUser {
   return (
     typeof user?.username === 'string' &&
     user.username.length > 0 &&
-    typeof user.expiresAt === 'number'
+    typeof user.expiresAt === 'number' &&
+    (user.name === undefined || typeof user.name === 'string') &&
+    (user.email === undefined || typeof user.email === 'string')
+  );
+}
+
+/** A non-empty, trimmed string claim, or nothing. */
+function textClaim(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+/** `name`, or the given and family names when the token only has those. */
+function fullName(claims: oauth.IDToken): string | undefined {
+  return (
+    textClaim(claims['name']) ??
+    textClaim(
+      [claims['given_name'], claims['family_name']]
+        .map(textClaim)
+        .filter(Boolean)
+        .join(' ')
+    )
   );
 }
 
@@ -105,8 +129,9 @@ function isSynapseUser(value: unknown): value is SynapseUser {
  * Signing in with the Synapse account, shared by every Synapse Engineering
  * app. The portfolio has no server of its own here (its API is elsewhere on
  * Vercel), so it signs in from the browser: a public OpenID Connect client
- * with PKCE. It only keeps the username, in this tab, until the ID token
- * expires; nothing is sent to the portfolio's API.
+ * with PKCE. It only keeps the username, name and e-mail address, in this
+ * tab, until the ID token expires, to greet the person and fill in the
+ * contact form; nothing is sent to the portfolio's API unless they send it.
  */
 @Injectable({
   providedIn: 'root'
@@ -150,7 +175,7 @@ export class SynapseAccountService {
       client_id: CLIENT.client_id,
       redirect_uri: this.redirectUri,
       response_type: 'code',
-      scope: 'openid profile',
+      scope: 'openid profile email',
       state: pending.state,
       nonce: pending.nonce,
       code_challenge: await oauth.calculatePKCECodeChallenge(
@@ -164,7 +189,8 @@ export class SynapseAccountService {
 
   /**
    * Back from the identity service: checks state, PKCE and the ID token's
-   * issuer, audience, nonce and lifetime, then keeps the username.
+   * issuer, audience, nonce and lifetime, then keeps the username, name and
+   * e-mail address.
    */
   async completeSignIn(callbackUrl: URL): Promise<SignInResult> {
     const pending = this.read(PENDING_KEY);
@@ -205,7 +231,14 @@ export class SynapseAccountService {
         throw new Error('The ID token has no username.');
       }
 
-      const user: SynapseUser = { username, expiresAt: claims.exp * 1000 };
+      const name = fullName(claims);
+      const email = textClaim(claims['email']);
+      const user: SynapseUser = {
+        username,
+        ...(name ? { name } : {}),
+        ...(email ? { email } : {}),
+        expiresAt: claims.exp * 1000
+      };
       this.write(USER_KEY, user);
       this.setUser(user);
       return { ok: true, returnTo };
