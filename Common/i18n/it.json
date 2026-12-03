@@ -93,7 +93,8 @@
       "vitest": "Vitest è una cassetta degli attrezzi di test per JavaScript e TypeScript che esegue rapidamente i test unitari, con un'API compatibile con Jest.",
       "openIdConnect": "OpenID Connect è un protocollo di identità basato su OAuth 2.0 che permette a un'applicazione di far accedere le persone tramite un provider di identità separato e di riceverne l'identità in un token firmato.",
       "pgvector": "pgvector è un'estensione di PostgreSQL che memorizza vettori e li cerca per somiglianza, così il database trova i testi più vicini per significato a una domanda.",
-      "ollama": "Ollama è uno strumento che scarica ed esegue grandi modelli linguistici su un computer locale, così un'applicazione può usare un LLM senza un'API cloud a pagamento."
+      "ollama": "Ollama è uno strumento che scarica ed esegue grandi modelli linguistici su un computer locale, così un'applicazione può usare un LLM senza un'API cloud a pagamento.",
+      "sso": "L'SSO (single sign-on) è un metodo di autenticazione che permette di accedere una sola volta e poi usare più applicazioni senza accedere a ciascuna."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",
@@ -261,19 +262,19 @@
         "description": "Applicazione di pianificazione full-stack con agenda, liste, obiettivi, gruppi e funzioni social. Frontend Angular, API NestJS con sessioni persistenti tramite cookie in PostgreSQL, distribuita con Docker Compose dopo i controlli della CI."
       },
       "synapse-auth": {
-        "title": "Account Synapse",
-        "shortLabel": "Account Synapse",
-        "description": "Un unico account per tutte le app di Synapse Engineering: un provider OpenID Connect realizzato con NestJS e oidc-provider, con pagine di accesso e dell'account in Angular, disconnessione comune a tutte le app e avvisi di eliminazione dell'account."
+        "title": "SSO Synapse",
+        "shortLabel": "SSO Synapse",
+        "description": "Single sign-on (SSO) per tutte le app di Synapse Engineering: un solo account e un solo accesso danno accesso a tutte, e uscire da una fa uscire da tutte. Un provider OpenID Connect realizzato con NestJS e oidc-provider, con pagine di accesso e dell'account in Angular e avvisi di eliminazione dell'account."
       },
       "synapse-structures": {
-        "title": "Synapse Structures",
-        "shortLabel": "Structures",
-        "description": "Libreria TypeScript di strutture dati e algoritmi sui grafi senza dipendenze a runtime, pubblicata su npm: heap, albero AVL, trie, cache LRU, union-find e un grafo con DFS, BFS e Dijkstra. Ogni struttura è osservabile e ogni visita è un generatore iterativo e pigro."
+        "title": "Synapse Datastructures",
+        "shortLabel": "Datastructures",
+        "description": "Libreria TypeScript di strutture dati e algoritmi sui grafi senza dipendenze a runtime, pubblicata su npm: stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, e un graph con DFS, BFS e Dijkstra. Ogni struttura è osservabile e ogni visita è un generatore iterativo e pigro."
       },
       "synapse-structures-angular": {
-        "title": "Synapse Structures per Angular",
-        "shortLabel": "Structures Angular",
-        "description": "Livello di signals Angular per Synapse Structures, pubblicato su npm: reactive() avvolge qualsiasi struttura perché i componenti la leggano tramite signals. Standalone e compatibile con zoneless, realizzato per Angular 22."
+        "title": "Synapse Datastructures per Angular",
+        "shortLabel": "Datastructures Angular",
+        "description": "Livello di signals Angular per Synapse Datastructures, pubblicato su npm: reactive() avvolge una qualsiasi delle sue strutture (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph) perché i componenti la leggano tramite signals. Standalone e compatibile con zoneless, realizzato per Angular 22."
       },
       "1": {
         "title": "Portfolio App",

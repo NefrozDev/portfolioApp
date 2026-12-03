@@ -40,6 +40,8 @@ test('GET /api/projects should return a project list', async () => {
   );
 
   assert.equal(structuresProject.category, 'backend');
+  assert.equal(structuresProject.shortLabel, 'Datastructures');
+  assert.ok(structuresProject.description.includes('AVL tree'));
   assert.ok(structuresProject.description.includes('DFS, BFS'));
   assert.equal(structuresProject.demoUrl, undefined);
 
@@ -58,6 +60,20 @@ test('GET /api/projects should return localized projects', async () => {
     response.body.find((project: { id: string }) => project.id === '1').description,
     'Application de portfolio personnelle construite avec Angular et Node.js.'
   );
+
+  // Structure names stay in English in every language.
+  for (const name of ['heap', 'AVL tree', 'trie', 'LRU cache', 'union-find', 'graph']) {
+    for (const id of ['synapse-structures', 'synapse-structures-angular']) {
+      const project = response.body.find((candidate: { id: string }) => candidate.id === id);
+
+      assert.ok(project.description.includes(name), `${name} was translated in ${id}`);
+    }
+  }
+
+  const ssoProject = response.body.find((project: { id: string }) => project.id === 'synapse-auth');
+
+  assert.equal(ssoProject.title, 'SSO Synapse');
+  assert.ok(ssoProject.description.includes('(SSO)'));
 });
 
 test('GET /api/projects tags each project with glossary terms explained in every language', async () => {
@@ -66,7 +82,7 @@ test('GET /api/projects tags each project with glossary terms explained in every
     (response.body as Array<{ technologies: string[] }>).flatMap((project) => project.technologies)
   );
 
-  for (const term of ['Nx', 'Vitest', 'OpenID Connect', 'pgvector', 'Ollama']) {
+  for (const term of ['Nx', 'Vitest', 'OpenID Connect', 'SSO', 'pgvector', 'Ollama']) {
     assert.ok(technologies.has(term), `${term} is not used by any project`);
   }
 

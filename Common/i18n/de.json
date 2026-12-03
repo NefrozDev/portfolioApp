@@ -93,7 +93,8 @@
       "vitest": "Vitest ist ein Werkzeugkasten für Tests in JavaScript und TypeScript, der Unit-Tests schnell ausführt und eine mit Jest kompatible API bietet.",
       "openIdConnect": "OpenID Connect ist ein Identitätsprotokoll auf Basis von OAuth 2.0, mit dem eine Anwendung Personen über einen separaten Identitätsanbieter anmeldet und ihre Identität in einem signierten Token erhält.",
       "pgvector": "pgvector ist eine PostgreSQL-Erweiterung, die Vektoren speichert und nach Ähnlichkeit durchsucht, sodass die Datenbank die Texte findet, die einer Frage inhaltlich am nächsten sind.",
-      "ollama": "Ollama ist ein Werkzeug, das große Sprachmodelle herunterlädt und auf einem lokalen Computer ausführt, sodass eine Anwendung ein LLM ohne kostenpflichtige Cloud-API nutzen kann."
+      "ollama": "Ollama ist ein Werkzeug, das große Sprachmodelle herunterlädt und auf einem lokalen Computer ausführt, sodass eine Anwendung ein LLM ohne kostenpflichtige Cloud-API nutzen kann.",
+      "sso": "SSO (Single Sign-on) ist ein Authentifizierungsverfahren, bei dem man sich einmal anmeldet und danach mehrere Anwendungen nutzt, ohne sich bei jeder einzeln anzumelden."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",
@@ -261,19 +262,19 @@
         "description": "Full-Stack-Planungsanwendung mit Kalender, Listen, Zielen, Gruppen und sozialen Funktionen. Angular-Frontend, NestJS-API mit dauerhaften Cookie-Sitzungen in PostgreSQL, nach den CI-Prüfungen mit Docker Compose bereitgestellt."
       },
       "synapse-auth": {
-        "title": "Synapse-Konto",
-        "shortLabel": "Synapse-Konto",
-        "description": "Ein Konto für alle Apps von Synapse Engineering: ein OpenID-Connect-Anbieter auf Basis von NestJS und oidc-provider, mit Anmelde- und Kontoseiten in Angular, gemeinsamer Abmeldung in allen Apps und Benachrichtigungen bei Kontolöschung."
+        "title": "Synapse SSO",
+        "shortLabel": "Synapse SSO",
+        "description": "Single Sign-on (SSO) für alle Apps von Synapse Engineering: ein Konto und eine Anmeldung geben Zugang zu allen, und die Abmeldung bei einer meldet bei allen ab. Ein OpenID-Connect-Anbieter auf Basis von NestJS und oidc-provider, mit Anmelde- und Kontoseiten in Angular und Benachrichtigungen bei Kontolöschung."
       },
       "synapse-structures": {
-        "title": "Synapse Structures",
-        "shortLabel": "Structures",
-        "description": "TypeScript-Bibliothek für Datenstrukturen und Graphalgorithmen ohne Laufzeitabhängigkeiten, auf npm veröffentlicht: Heaps, AVL-Baum, Trie, LRU-Cache, Union-Find und ein Graph mit DFS, BFS und Dijkstra. Jede Struktur ist beobachtbar und jede Traversierung ist ein lazy, iterativer Generator."
+        "title": "Synapse Datastructures",
+        "shortLabel": "Datastructures",
+        "description": "TypeScript-Bibliothek für Datenstrukturen und Graphalgorithmen ohne Laufzeitabhängigkeiten, auf npm veröffentlicht: stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache und ein graph mit DFS, BFS und Dijkstra. Jede Struktur ist beobachtbar und jede Traversierung ist ein lazy, iterativer Generator."
       },
       "synapse-structures-angular": {
-        "title": "Synapse Structures für Angular",
-        "shortLabel": "Structures Angular",
-        "description": "Angular-Signals-Schicht für Synapse Structures, auf npm veröffentlicht: reactive() umhüllt jede Struktur, damit Komponenten sie über Signals lesen. Standalone und zoneless-kompatibel, für Angular 22 entwickelt."
+        "title": "Synapse Datastructures für Angular",
+        "shortLabel": "Datastructures Angular",
+        "description": "Angular-Signals-Schicht für Synapse Datastructures, auf npm veröffentlicht: reactive() umhüllt jede seiner Strukturen (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph), damit Komponenten sie über Signals lesen. Standalone und zoneless-kompatibel, für Angular 22 entwickelt."
       },
       "1": {
         "title": "Portfolio App",

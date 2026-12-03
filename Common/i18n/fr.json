@@ -93,7 +93,8 @@
       "vitest": "Vitest est une boîte à outils de test pour JavaScript et TypeScript qui exécute rapidement les tests unitaires, avec une API compatible avec Jest.",
       "openIdConnect": "OpenID Connect est un protocole d'identité basé sur OAuth 2.0 qui permet à une application de connecter les personnes via un fournisseur d'identité distinct et de recevoir leur identité dans un jeton signé.",
       "pgvector": "pgvector est une extension de PostgreSQL qui stocke des vecteurs et les recherche par similarité, ce qui permet à la base de données de trouver les textes les plus proches du sens d'une question.",
-      "ollama": "Ollama est un outil qui télécharge et exécute des grands modèles de langage sur un ordinateur local, pour qu'une application utilise un LLM sans API cloud payante."
+      "ollama": "Ollama est un outil qui télécharge et exécute des grands modèles de langage sur un ordinateur local, pour qu'une application utilise un LLM sans API cloud payante.",
+      "sso": "Le SSO (single sign-on, authentification unique) est une méthode d'authentification qui permet de se connecter une seule fois puis d'utiliser plusieurs applications sans se connecter à chacune."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",
@@ -261,19 +262,19 @@
         "description": "Application de planification full-stack avec agenda, listes, objectifs, groupes et fonctions sociales. Frontend Angular, API NestJS avec sessions persistantes par cookie dans PostgreSQL, déployée avec Docker Compose après les vérifications de la CI."
       },
       "synapse-auth": {
-        "title": "Compte Synapse",
-        "shortLabel": "Compte Synapse",
-        "description": "Un seul compte pour toutes les apps Synapse Engineering : un fournisseur OpenID Connect construit avec NestJS et oidc-provider, avec des pages de connexion et de compte en Angular, une déconnexion commune à toutes les apps et des avis de suppression de compte."
+        "title": "SSO Synapse",
+        "shortLabel": "SSO Synapse",
+        "description": "Authentification unique (SSO) pour toutes les apps Synapse Engineering : un seul compte et une seule connexion donnent accès à toutes, et se déconnecter de l'une déconnecte de toutes. Un fournisseur OpenID Connect construit avec NestJS et oidc-provider, avec des pages de connexion et de compte en Angular et des avis de suppression de compte."
       },
       "synapse-structures": {
-        "title": "Synapse Structures",
-        "shortLabel": "Structures",
-        "description": "Bibliothèque TypeScript de structures de données et d'algorithmes de graphe sans dépendance à l'exécution, publiée sur npm : tas, arbre AVL, trie, cache LRU, union-find et un graphe avec DFS, BFS et Dijkstra. Chaque structure est observable et chaque parcours est un générateur itératif et paresseux."
+        "title": "Synapse Datastructures",
+        "shortLabel": "Datastructures",
+        "description": "Bibliothèque TypeScript de structures de données et d'algorithmes de graphe sans dépendance à l'exécution, publiée sur npm : stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, et un graph avec DFS, BFS et Dijkstra. Chaque structure est observable et chaque parcours est un générateur itératif et paresseux."
       },
       "synapse-structures-angular": {
-        "title": "Synapse Structures pour Angular",
-        "shortLabel": "Structures Angular",
-        "description": "Couche de signals Angular pour Synapse Structures, publiée sur npm : reactive() enveloppe n'importe quelle structure pour que les composants la lisent via des signals. Standalone et compatible zoneless, conçue pour Angular 22."
+        "title": "Synapse Datastructures pour Angular",
+        "shortLabel": "Datastructures Angular",
+        "description": "Couche de signals Angular pour Synapse Datastructures, publiée sur npm : reactive() enveloppe n'importe laquelle de ses structures (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph) pour que les composants la lisent via des signals. Standalone et compatible zoneless, conçue pour Angular 22."
       },
       "1": {
         "title": "Portfolio App",

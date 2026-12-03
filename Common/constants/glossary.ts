@@ -52,6 +52,7 @@ const GLOSSARY_INFO_KEYS = {
   Nx: 'app.glossary.nx',
   Vitest: 'app.glossary.vitest',
   'OpenID Connect': 'app.glossary.openIdConnect',
+  SSO: 'app.glossary.sso',
   pgvector: 'app.glossary.pgvector',
   Ollama: 'app.glossary.ollama'
 } as const;

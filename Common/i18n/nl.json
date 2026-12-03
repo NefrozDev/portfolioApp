@@ -93,7 +93,8 @@
       "vitest": "Vitest is een testgereedschapskist voor JavaScript en TypeScript die unittests snel uitvoert, met een API die compatibel is met Jest.",
       "openIdConnect": "OpenID Connect is een identiteitsprotocol gebaseerd op OAuth 2.0 waarmee een applicatie mensen aanmeldt via een aparte identiteitsprovider en hun identiteit in een ondertekend token ontvangt.",
       "pgvector": "pgvector is een PostgreSQL-extensie die vectoren opslaat en op gelijkenis doorzoekt, zodat de database de teksten vindt die qua betekenis het dichtst bij een vraag liggen.",
-      "ollama": "Ollama is een tool die grote taalmodellen downloadt en op een lokale computer uitvoert, zodat een applicatie een LLM kan gebruiken zonder betaalde cloud-API."
+      "ollama": "Ollama is een tool die grote taalmodellen downloadt en op een lokale computer uitvoert, zodat een applicatie een LLM kan gebruiken zonder betaalde cloud-API.",
+      "sso": "SSO (single sign-on) is een authenticatiemethode waarmee iemand zich één keer aanmeldt en daarna meerdere applicaties gebruikt zonder zich bij elk ervan aan te melden."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",
@@ -261,19 +262,19 @@
         "description": "Full-stack planningsapplicatie met agenda, lijsten, doelen, groepen en sociale functies. Angular-frontend, NestJS-API met persistente cookiesessies in PostgreSQL, uitgerold met Docker Compose na de CI-controles."
       },
       "synapse-auth": {
-        "title": "Synapse-account",
-        "shortLabel": "Synapse-account",
-        "description": "Eén account voor alle Synapse Engineering-apps: een OpenID Connect-provider gebouwd met NestJS en oidc-provider, met aanmeld- en accountpagina's in Angular, gezamenlijk afmelden in alle apps en meldingen bij het verwijderen van een account."
+        "title": "Synapse SSO",
+        "shortLabel": "Synapse SSO",
+        "description": "Single sign-on (SSO) voor alle Synapse Engineering-apps: één account en één aanmelding geven toegang tot alle apps, en afmelden bij de ene meldt je bij alle af. Een OpenID Connect-provider gebouwd met NestJS en oidc-provider, met aanmeld- en accountpagina's in Angular en meldingen bij het verwijderen van een account."
       },
       "synapse-structures": {
-        "title": "Synapse Structures",
-        "shortLabel": "Structures",
-        "description": "TypeScript-bibliotheek met datastructuren en graafalgoritmen zonder runtime-afhankelijkheden, gepubliceerd op npm: heaps, AVL-boom, trie, LRU-cache, union-find en een graaf met DFS, BFS en Dijkstra. Elke structuur is observeerbaar en elke doorloop is een luie, iteratieve generator."
+        "title": "Synapse Datastructures",
+        "shortLabel": "Datastructures",
+        "description": "TypeScript-bibliotheek met datastructuren en graafalgoritmen zonder runtime-afhankelijkheden, gepubliceerd op npm: stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, en een graph met DFS, BFS en Dijkstra. Elke structuur is observeerbaar en elke doorloop is een luie, iteratieve generator."
       },
       "synapse-structures-angular": {
-        "title": "Synapse Structures voor Angular",
-        "shortLabel": "Structures Angular",
-        "description": "Angular-signals-laag voor Synapse Structures, gepubliceerd op npm: reactive() omhult elke structuur zodat componenten ze via signals lezen. Standalone en zoneless-compatibel, gebouwd voor Angular 22."
+        "title": "Synapse Datastructures voor Angular",
+        "shortLabel": "Datastructures Angular",
+        "description": "Angular-signals-laag voor Synapse Datastructures, gepubliceerd op npm: reactive() omhult elk van zijn structuren (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph) zodat componenten ze via signals lezen. Standalone en zoneless-compatibel, gebouwd voor Angular 22."
       },
       "1": {
         "title": "Portfolio App",

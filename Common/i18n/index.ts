@@ -65,6 +65,7 @@ const PROJECT_METADATA: Array<
     category: 'backend',
     imageUrl: '/img/projects/synapse-auth.png',
     technologies: [
+      'SSO',
       'OpenID Connect',
       'NestJS',
       'Angular',

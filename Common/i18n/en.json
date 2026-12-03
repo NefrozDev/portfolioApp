@@ -93,7 +93,8 @@
       "vitest": "Vitest is a testing framework for JavaScript and TypeScript that runs unit tests quickly, with an API compatible with Jest.",
       "openIdConnect": "OpenID Connect is an identity protocol built on OAuth 2.0 that lets an application sign people in through a separate identity provider and receive who they are in a signed token.",
       "pgvector": "pgvector is a PostgreSQL extension that stores vectors and searches them by similarity, which lets the database find the texts closest in meaning to a question.",
-      "ollama": "Ollama is a tool that downloads and runs large language models on a local computer, so an application can use an LLM without a paid cloud API."
+      "ollama": "Ollama is a tool that downloads and runs large language models on a local computer, so an application can use an LLM without a paid cloud API.",
+      "sso": "SSO (single sign-on) is an authentication method that lets a person sign in once and then use several applications without signing in to each one."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",
@@ -261,19 +262,19 @@
         "description": "Full-stack planning application with an agenda, lists, objectives, groups and social features. Angular frontend, NestJS API with persistent cookie sessions in PostgreSQL, deployed with Docker Compose after CI checks."
       },
       "synapse-auth": {
-        "title": "Synapse Account",
-        "shortLabel": "Synapse Account",
-        "description": "One account for every Synapse Engineering app: an OpenID Connect provider built with NestJS and oidc-provider, with Angular sign-in and account pages, single sign-out across apps and account deletion notices."
+        "title": "Synapse SSO",
+        "shortLabel": "Synapse SSO",
+        "description": "Single sign-on (SSO) for every Synapse Engineering app: one account and one sign-in give access to all of them, and signing out of one signs out of all. An OpenID Connect provider built with NestJS and oidc-provider, with Angular sign-in and account pages and account deletion notices."
       },
       "synapse-structures": {
-        "title": "Synapse Structures",
-        "shortLabel": "Structures",
-        "description": "TypeScript library of data structures and graph algorithms with zero runtime dependencies, published on npm: heaps, AVL tree, trie, LRU cache, union-find and a graph with DFS, BFS and Dijkstra. Every structure is observable and every traversal is a lazy, iterative generator."
+        "title": "Synapse Datastructures",
+        "shortLabel": "Datastructures",
+        "description": "TypeScript library of data structures and graph algorithms with zero runtime dependencies, published on npm: stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, and a graph with DFS, BFS and Dijkstra. Every structure is observable and every traversal is a lazy, iterative generator."
       },
       "synapse-structures-angular": {
-        "title": "Synapse Structures for Angular",
-        "shortLabel": "Structures Angular",
-        "description": "Angular signals layer for Synapse Structures, published on npm: reactive() wraps any structure so components read it through signals. Standalone and zoneless-compatible, built for Angular 22."
+        "title": "Synapse Datastructures for Angular",
+        "shortLabel": "Datastructures Angular",
+        "description": "Angular signals layer for Synapse Datastructures, published on npm: reactive() wraps any of its structures (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph) so components read it through signals. Standalone and zoneless-compatible, built for Angular 22."
       },
       "1": {
         "title": "Portfolio App",
