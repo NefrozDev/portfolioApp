@@ -1,14 +1,14 @@
 {
   "app": {
     "navigation": {
-      "home": "Home",
-      "experiences": "Experiences",
-      "projects": "Projects",
-      "contact": "Contact",
+      "home": "Inicio",
+      "experiences": "Experiencia",
+      "projects": "Proyectos",
+      "contact": "Contacto",
       "cv": "CV",
       "downloadCv": "Descargar CV"
     },
-    "language": "Language",
+    "language": "Idioma",
     "account": {
       "signIn": "Iniciar sesión",
       "signingIn": "Iniciando sesión…",
@@ -97,19 +97,19 @@
       "sso": "El SSO (single sign-on, inicio de sesión único) es un método de autenticación que permite iniciar sesión una sola vez y luego usar varias aplicaciones sin iniciar sesión en cada una."
     },
     "placeholders": {
-      "mobileBottomNav": "Mobile navigation",
-      "uiButton": "Button",
-      "contactLinks": "Contact links"
+      "mobileBottomNav": "Navegación móvil",
+      "uiButton": "Botón",
+      "contactLinks": "Enlaces de contacto"
     }
   },
   "home": {
     "firstName": "Steven",
     "lastName": "De Moor",
     "name": "Steven De Moor",
-    "position": "Full-Stack Software Engineer",
-    "description": "Turning ideas into concrete, high-performing projects.",
-    "descriptionBis": "Step into my world, discover my work, and let's discuss your future projects.",
-    "portraitAlt": "Portrait of Steven De Moor"
+    "position": "Ingeniero de software full-stack",
+    "description": "Convierto ideas en proyectos concretos y eficientes.",
+    "descriptionBis": "Entra en mi mundo, descubre mi trabajo y hablemos de tus futuros proyectos.",
+    "portraitAlt": "Retrato de Steven De Moor"
   },
   "cv": {
     "skillCategories": {
@@ -136,17 +136,17 @@
   "projects": {
     "title": "Portfolio",
     "subtitle": "Proyectos recientes",
-    "loading": "Loading projects...",
-    "loadError": "Unable to load projects.",
-    "emptyCategory": "No project available for this category.",
+    "loading": "Cargando proyectos...",
+    "loadError": "No se pudieron cargar los proyectos.",
+    "emptyCategory": "No hay proyectos disponibles en esta categoría.",
     "emptyFilters": "Ningún proyecto coincide con estos filtros.",
     "categoryLabel": "Categoría:",
-    "tagLabel": "Tags:",
+    "tagLabel": "Etiquetas:",
     "technologies": "Tecnologías",
-    "projectTags": "Tags",
+    "projectTags": "Etiquetas",
     "clearFilters": "Limpiar filtros",
     "categories": {
-      "all": "All",
+      "all": "Todos",
       "frontend": "Frontend",
       "backend": "Backend",
       "fullstack": "Fullstack",
@@ -175,21 +175,21 @@
       "data-visualization": "Visualización de datos"
     },
     "actions": {
-      "sourceCode": "Source code",
-      "viewDemo": "View demo"
+      "sourceCode": "Código fuente",
+      "viewDemo": "Ver demo"
     },
-    "previewAlt": "Preview of {{ title }}"
+    "previewAlt": "Vista previa de {{ title }}"
   },
   "experiences": {
-    "title": "Experiences",
+    "title": "Experiencia",
     "subtitle": "Mi trayectoria profesional",
-    "loading": "Loading experiences...",
-    "loadError": "Unable to load experiences.",
-    "empty": "No experience available.",
-    "technologies": "Technologies:",
-    "all": "All",
+    "loading": "Cargando la experiencia...",
+    "loadError": "No se pudo cargar la experiencia.",
+    "empty": "No hay experiencia disponible.",
+    "technologies": "Tecnologías:",
+    "all": "Todas",
     "logoPlaceholder": "Logo",
-    "toggleDetails": "Toggle experience details",
+    "toggleDetails": "Mostrar u ocultar los detalles de la experiencia",
     "viewProfile": "Ver el perfil de {{company}}",
     "profileTitle": "Perfil",
     "viewRecommendationLetter": "Ver carta de recomendación",
@@ -207,24 +207,24 @@
     }
   },
   "contact": {
-    "title": "Contact",
+    "title": "Contacto",
     "subtitle": "¿Una idea, un proyecto o una oportunidad?",
     "subtitleHighlight": "¡Hablemos!",
     "links": {
-      "phone": "Phone",
-      "email": "Mail",
+      "phone": "Teléfono",
+      "email": "Correo electrónico",
       "linkedin": "LinkedIn"
     },
     "form": {
       "name": {
         "label": "Nombre",
         "required": "El nombre es obligatorio.",
-        "maxlength": "Name cannot exceed 100 characters."
+        "maxlength": "El nombre no puede superar los 100 caracteres."
       },
       "email": {
         "label": "Correo electrónico",
-        "required": "Email address is required.",
-        "invalid": "Email address is invalid."
+        "required": "El correo electrónico es obligatorio.",
+        "invalid": "El correo electrónico no es válido."
       },
       "phone": {
         "label": "Teléfono"
@@ -232,7 +232,7 @@
       "message": {
         "label": "Mensaje",
         "required": "El mensaje es obligatorio.",
-        "maxlength": "Message cannot exceed 2000 characters."
+        "maxlength": "El mensaje no puede superar los 2000 caracteres."
       },
       "submit": "Enviar",
       "submitting": "Enviando...",
@@ -244,10 +244,10 @@
       "required": "obligatorio"
     },
     "feedback": {
-      "success": "Your message has been sent.",
-      "submitError": "An error occurred while sending the message.",
-      "prepareError": "An error occurred while preparing the message.",
-      "invalidPayload": "Invalid payload."
+      "success": "Tu mensaje se ha enviado.",
+      "submitError": "Se ha producido un error al enviar el mensaje.",
+      "prepareError": "Se ha producido un error al preparar el mensaje.",
+      "invalidPayload": "Datos no válidos."
     }
   },
   "data": {

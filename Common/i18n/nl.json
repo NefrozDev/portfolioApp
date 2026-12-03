@@ -2,13 +2,13 @@
   "app": {
     "navigation": {
       "home": "Home",
-      "experiences": "Experiences",
-      "projects": "Projects",
+      "experiences": "Ervaringen",
+      "projects": "Projecten",
       "contact": "Contact",
       "cv": "CV",
       "downloadCv": "CV downloaden"
     },
-    "language": "Language",
+    "language": "Taal",
     "account": {
       "signIn": "Aanmelden",
       "signingIn": "Aanmelden…",
@@ -97,19 +97,19 @@
       "sso": "SSO (single sign-on) is een authenticatiemethode waarmee iemand zich één keer aanmeldt en daarna meerdere applicaties gebruikt zonder zich bij elk ervan aan te melden."
     },
     "placeholders": {
-      "mobileBottomNav": "Mobile navigation",
-      "uiButton": "Button",
-      "contactLinks": "Contact links"
+      "mobileBottomNav": "Mobiele navigatie",
+      "uiButton": "Knop",
+      "contactLinks": "Contactlinks"
     }
   },
   "home": {
     "firstName": "Steven",
     "lastName": "De Moor",
     "name": "Steven De Moor",
-    "position": "Full-Stack Software Engineer",
-    "description": "Turning ideas into concrete, high-performing projects.",
-    "descriptionBis": "Step into my world, discover my work, and let's discuss your future projects.",
-    "portraitAlt": "Portrait of Steven De Moor"
+    "position": "Full-stack softwareontwikkelaar",
+    "description": "Ik zet ideeën om in concrete, performante projecten.",
+    "descriptionBis": "Stap in mijn wereld, ontdek mijn werk en laten we het over uw toekomstige projecten hebben.",
+    "portraitAlt": "Portret van Steven De Moor"
   },
   "cv": {
     "skillCategories": {
@@ -136,9 +136,9 @@
   "projects": {
     "title": "Portfolio",
     "subtitle": "Recente projecten",
-    "loading": "Loading projects...",
-    "loadError": "Unable to load projects.",
-    "emptyCategory": "No project available for this category.",
+    "loading": "Projecten laden...",
+    "loadError": "De projecten kunnen niet worden geladen.",
+    "emptyCategory": "Geen project beschikbaar in deze categorie.",
     "emptyFilters": "Geen enkel project komt overeen met deze filters.",
     "categoryLabel": "Categorie:",
     "tagLabel": "Tags:",
@@ -146,7 +146,7 @@
     "projectTags": "Tags",
     "clearFilters": "Filters wissen",
     "categories": {
-      "all": "All",
+      "all": "Alle",
       "frontend": "Frontend",
       "backend": "Backend",
       "fullstack": "Fullstack",
@@ -175,21 +175,21 @@
       "data-visualization": "Datavisualisatie"
     },
     "actions": {
-      "sourceCode": "Source code",
-      "viewDemo": "View demo"
+      "sourceCode": "Broncode",
+      "viewDemo": "Demo bekijken"
     },
-    "previewAlt": "Preview of {{ title }}"
+    "previewAlt": "Voorbeeld van {{ title }}"
   },
   "experiences": {
-    "title": "Experiences",
+    "title": "Ervaringen",
     "subtitle": "Mijn professionele parcours",
-    "loading": "Loading experiences...",
-    "loadError": "Unable to load experiences.",
-    "empty": "No experience available.",
-    "technologies": "Technologies:",
-    "all": "All",
+    "loading": "Ervaringen laden...",
+    "loadError": "De ervaringen kunnen niet worden geladen.",
+    "empty": "Geen ervaring beschikbaar.",
+    "technologies": "Technologieën:",
+    "all": "Alle",
     "logoPlaceholder": "Logo",
-    "toggleDetails": "Toggle experience details",
+    "toggleDetails": "Details van de ervaring tonen of verbergen",
     "viewProfile": "{{company}}-profiel bekijken",
     "profileTitle": "Profiel",
     "viewRecommendationLetter": "Aanbeveling bekijken",
@@ -202,7 +202,7 @@
       "freelance": "Freelance",
       "self-employed": "Zelfstandige",
       "cadre": "Kaderlid",
-      "corporate": "Corporate",
+      "corporate": "Interne functie",
       "intern": "Stagiair"
     }
   },
@@ -211,20 +211,20 @@
     "subtitle": "Een idee, een project of een opportuniteit?",
     "subtitleHighlight": "Laten we praten!",
     "links": {
-      "phone": "Phone",
-      "email": "Mail",
+      "phone": "Telefoon",
+      "email": "E-mail",
       "linkedin": "LinkedIn"
     },
     "form": {
       "name": {
         "label": "Naam",
         "required": "Naam is verplicht.",
-        "maxlength": "Name cannot exceed 100 characters."
+        "maxlength": "De naam mag niet langer zijn dan 100 tekens."
       },
       "email": {
         "label": "E-mailadres",
-        "required": "Email address is required.",
-        "invalid": "Email address is invalid."
+        "required": "E-mailadres is verplicht.",
+        "invalid": "E-mailadres is ongeldig."
       },
       "phone": {
         "label": "Telefoonnummer"
@@ -232,7 +232,7 @@
       "message": {
         "label": "Bericht",
         "required": "Bericht is verplicht.",
-        "maxlength": "Message cannot exceed 2000 characters."
+        "maxlength": "Het bericht mag niet langer zijn dan 2000 tekens."
       },
       "submit": "Verzenden",
       "submitting": "Verzenden...",
@@ -245,9 +245,9 @@
     },
     "feedback": {
       "success": "Uw bericht is verzonden.",
-      "submitError": "An error occurred while sending the message.",
-      "prepareError": "An error occurred while preparing the message.",
-      "invalidPayload": "Invalid payload."
+      "submitError": "Er is een fout opgetreden bij het verzenden van het bericht.",
+      "prepareError": "Er is een fout opgetreden bij het voorbereiden van het bericht.",
+      "invalidPayload": "Ongeldige gegevens."
     }
   },
   "data": {

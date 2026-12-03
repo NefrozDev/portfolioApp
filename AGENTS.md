@@ -107,6 +107,7 @@ When working inside a subproject directly:
 
 - When adding an experience or a project, add in the same change every technology it uses to its tags, and a glossary entry for each one that has none yet: the key in `Common/constants/glossary.ts` and the text in all six `Common/i18n/*.json` files. Do not leave a technology out of the tags because it lacks a glossary entry.
 
+- Translate every interface text in all six languages. `Backend/src/translations.spec.ts` fails on a text left identical to English; when a word is genuinely spelled the same in that language (for example `Design` in German), add it to that language's list in the spec.
 - Keep English technical terminology unchanged.
 - In non-English glossary copy, translate `framework` using the natural local equivalent of the French concept `boîte à outils` rather than retaining the English word.
 - Start every glossary explanation by stating what the term is (for example, a language, tool, protocol, platform, or practice), then briefly explain what it does.
