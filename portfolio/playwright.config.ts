@@ -20,12 +20,12 @@ export default defineConfig({
     timezoneId: 'Europe/Brussels',
     trace: 'retain-on-failure'
   },
-  // Keyboard and page scrolling on a computer; reflow and text spacing at phone width; axe on both.
+  // Keyboard, motion and page scrolling on a computer; reflow and text spacing at phone width; axe on both.
   projects: [
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'] },
-      testMatch: /(axe|keyboard|scroll)\.spec\.ts/
+      testMatch: /(axe|keyboard|motion|scroll)\.spec\.ts/
     },
     {
       name: 'mobile',

@@ -83,7 +83,9 @@
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1;
-  animation: filter-rail-arrow-right 1.8s ease-in-out infinite;
+  // Two pulses (3.6s) hint that the rail scrolls, then stop: motion that starts on
+  // its own must end within 5 seconds unless it can be paused (WCAG 2.2.2).
+  animation: filter-rail-arrow-right 1.8s ease-in-out 2;
 }
 
 .filter-rail__arrow-icon span + span {
