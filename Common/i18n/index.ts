@@ -101,15 +101,28 @@ const PROJECT_METADATA: Array<
     id: '1',
     category: 'fullstack',
     imageUrl: '/img/projects/portfolio.png',
-    technologies: ['Angular', 'TypeScript', 'Node.js', 'Express', 'OpenID Connect', 'Feature-based'],
+    technologies: [
+      'Angular',
+      'TypeScript',
+      'Node.js',
+      'Express',
+      'Vercel',
+      'i18n',
+      'WCAG',
+      'Playwright',
+      'SSO',
+      'OpenID Connect',
+      'Feature-based'
+    ],
     tags: [
       'accessibility',
-      'design',
       'documentation',
       'internationalization',
       'performance',
       'responsive',
-      'seo'
+      'security',
+      'seo',
+      'testing'
     ],
     sourceUrl: 'https://github.com/NefrozDev/portfolioApp',
     demoUrl: 'https://www.synapseengineering.dev',

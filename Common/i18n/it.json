@@ -277,9 +277,9 @@
         "description": "Livello di signals Angular per Synapse Datastructures, pubblicato su npm: reactive() avvolge una qualsiasi delle sue strutture (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph) perché i componenti la leggano tramite signals. Standalone e compatibile con zoneless, realizzato per Angular 22."
       },
       "1": {
-        "title": "Portfolio App",
+        "title": "Portfolio",
         "shortLabel": "Portfolio",
-        "description": "Personal portfolio application built with Angular and Node.js."
+        "description": "Sito personale in sei lingue, prerenderizzato con Angular e servito da un'API Express su Vercel. Rispetta lo standard di accessibilità WCAG 2.2 AA, verificato in CI da Playwright e axe su ogni pagina, con test da tastiera e su schermi piccoli. I visitatori possono accedere con l'SSO Synapse direttamente dal browser e trovare il modulo di contatto già compilato. I messaggi di contatto vengono eliminati dopo tre anni."
       }
     },
     "experiences": {

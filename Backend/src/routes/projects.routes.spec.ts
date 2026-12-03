@@ -61,8 +61,8 @@ test('GET /api/projects should return localized projects', async () => {
 
   assert.equal(response.status, 200);
   assert.equal(
-    response.body.find((project: { id: string }) => project.id === '1').description,
-    'Application de portfolio personnelle construite avec Angular et Node.js.'
+    response.body.find((project: { id: string }) => project.id === '1').title,
+    'Portfolio'
   );
 
   // Structure names stay in English in every language.
@@ -73,6 +73,12 @@ test('GET /api/projects should return localized projects', async () => {
       assert.ok(project.description.includes(name), `${name} was translated in ${id}`);
     }
   }
+
+  const portfolioProject = response.body.find((project: { id: string }) => project.id === '1');
+
+  // The accessibility standard is named for people who do not know it.
+  assert.ok(portfolioProject.description.includes("norme d'accessibilité WCAG 2.2 AA"));
+  assert.doesNotMatch(portfolioProject.description, /Word|docx/i);
 
   const ssoProject = response.body.find((project: { id: string }) => project.id === 'synapse-auth');
 

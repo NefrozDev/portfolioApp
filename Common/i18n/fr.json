@@ -277,9 +277,9 @@
         "description": "Couche de signals Angular pour Synapse Datastructures, publiée sur npm : reactive() enveloppe n'importe laquelle de ses structures (stack, queue, deque, linked list, heap, priority queue, binary search tree, AVL tree, trie, segment tree, Fenwick tree, union-find, LRU cache, graph) pour que les composants la lisent via des signals. Standalone et compatible zoneless, conçue pour Angular 22."
       },
       "1": {
-        "title": "Portfolio App",
+        "title": "Portfolio",
         "shortLabel": "Portfolio",
-        "description": "Application de portfolio personnelle construite avec Angular et Node.js."
+        "description": "Site personnel en six langues, prérendu avec Angular et servi par une API Express sur Vercel. Il respecte la norme d'accessibilité WCAG 2.2 AA, vérifiée en CI par Playwright et axe sur chaque page, avec des tests au clavier et sur petit écran. Les visiteurs peuvent se connecter avec le SSO Synapse, directement depuis le navigateur, et retrouver le formulaire de contact déjà rempli. Les messages de contact sont supprimés après trois ans."
       }
     },
     "experiences": {
