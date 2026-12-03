@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
   inject,
@@ -18,6 +19,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class InfoTerm {
   private static nextTooltipId = 0;
+  /**
+   * Time to cross the gap between the term and its tooltip: the tooltip stays
+   * open while the pointer moves onto it (WCAG 1.4.13, hoverable).
+   */
+  static readonly HIDE_DELAY_MS = 300;
 
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly tooltip = viewChild.required<ElementRef<HTMLElement>>('tooltip');
@@ -29,6 +35,11 @@ export class InfoTerm {
   readonly tooltipLeft = signal(0);
   readonly tooltipTop = signal(0);
   readonly tooltipId = `info-term-tooltip-${InfoTerm.nextTooltipId++}`;
+  private hideTimer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.cancelHide());
+  }
 
   toggle(): void {
     const shouldOpen = !this.isOpen();
@@ -44,6 +55,7 @@ export class InfoTerm {
   }
 
   close(): void {
+    this.cancelHide();
     this.isOpen.set(false);
     this.hideTooltip();
   }
@@ -60,15 +72,29 @@ export class InfoTerm {
     this.close();
   }
 
+  // The tooltip is inside the host, so pointing at it counts as entering the host.
   onPointerEnter(): void {
+    this.cancelHide();
     this.showTooltip();
     this.positionTooltip();
   }
 
   onPointerLeave(): void {
-    if (!this.isOpen()) {
-      this.hideTooltip();
+    if (this.isOpen()) {
+      return;
     }
+    this.cancelHide();
+    this.hideTimer = setTimeout(() => {
+      this.hideTimer = undefined;
+      if (!this.isOpen()) {
+        this.hideTooltip();
+      }
+    }, InfoTerm.HIDE_DELAY_MS);
+  }
+
+  private cancelHide(): void {
+    clearTimeout(this.hideTimer);
+    this.hideTimer = undefined;
   }
 
   @HostListener('document:focusin', ['$event'])

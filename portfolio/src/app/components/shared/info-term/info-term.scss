@@ -71,6 +71,22 @@
     transform 0.15s ease;
 }
 
+// Open (hovered, focused or clicked): shown, and hoverable itself so the pointer can
+// move onto it without closing it (WCAG 1.4.13). It sits inside the term's wrapper,
+// so pointing at it still counts as hovering the term.
+.info-term__tooltip:popover-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+@starting-style {
+  .info-term__tooltip:popover-open {
+    opacity: 0;
+    transform: translate(-50%, 0.25rem);
+  }
+}
+
 .info-term__tooltip--embedded {
   width: min(14rem, calc(100vw - 2rem));
   max-width: none;

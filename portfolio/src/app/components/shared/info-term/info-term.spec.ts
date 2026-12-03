@@ -59,6 +59,69 @@ describe('InfoTerm', () => {
     expect(component.isOpen()).toBeFalse();
   });
 
+  describe('on hover (WCAG 1.4.13)', () => {
+    let wrapper: HTMLElement;
+    let tooltip: HTMLElement;
+    const isShown = () => tooltip.matches(':popover-open');
+
+    beforeEach(() => {
+      jasmine.clock().install();
+      wrapper = fixture.nativeElement.querySelector('.info-term') as HTMLElement;
+      tooltip = fixture.nativeElement.querySelector('[role="tooltip"]') as HTMLElement;
+    });
+
+    afterEach(() => {
+      component.close();
+      jasmine.clock().uninstall();
+    });
+
+    it('should stay open while the pointer crosses to the tooltip', () => {
+      wrapper.dispatchEvent(new MouseEvent('mouseenter'));
+      expect(isShown()).toBeTrue();
+
+      wrapper.dispatchEvent(new MouseEvent('mouseleave'));
+      jasmine.clock().tick(InfoTerm.HIDE_DELAY_MS - 1);
+      wrapper.dispatchEvent(new MouseEvent('mouseenter'));
+      jasmine.clock().tick(InfoTerm.HIDE_DELAY_MS);
+
+      expect(isShown()).toBeTrue();
+    });
+
+    it('should let the pointer rest on the open tooltip', () => {
+      expect(getComputedStyle(tooltip).pointerEvents).toBe('none');
+
+      wrapper.dispatchEvent(new MouseEvent('mouseenter'));
+
+      expect(getComputedStyle(tooltip).pointerEvents).toBe('auto');
+    });
+
+    it('should close once the pointer has left for the delay', () => {
+      wrapper.dispatchEvent(new MouseEvent('mouseenter'));
+      wrapper.dispatchEvent(new MouseEvent('mouseleave'));
+
+      jasmine.clock().tick(InfoTerm.HIDE_DELAY_MS - 1);
+      expect(isShown()).toBeTrue();
+      jasmine.clock().tick(1);
+      expect(isShown()).toBeFalse();
+    });
+
+    it('should close at once on Escape, even while hovered', () => {
+      wrapper.dispatchEvent(new MouseEvent('mouseenter'));
+
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+
+      expect(isShown()).toBeFalse();
+    });
+
+    it('should stay open after the pointer leaves when opened by a click', () => {
+      (fixture.nativeElement.querySelector('.info-term__trigger') as HTMLElement).click();
+      wrapper.dispatchEvent(new MouseEvent('mouseleave'));
+      jasmine.clock().tick(InfoTerm.HIDE_DELAY_MS * 2);
+
+      expect(isShown()).toBeTrue();
+    });
+  });
+
   it('should place an embedded tooltip in the top layer', () => {
     fixture.componentRef.setInput('embedded', true);
     fixture.detectChanges();
