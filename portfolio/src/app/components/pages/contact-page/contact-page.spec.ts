@@ -484,6 +484,47 @@ describe('ContactPage', () => {
     expect(component.isSubmitting()).toBeFalse();
   });
 
+  describe('announcing the result (WCAG 4.1.3)', () => {
+    const region = (role: 'status' | 'alert'): HTMLElement =>
+      fixture.nativeElement.querySelector(`.contact-page__result[role="${role}"]`) as HTMLElement;
+
+    it('should keep both live regions in the page before anything is sent', () => {
+      expect(region('status')).not.toBeNull();
+      expect(region('alert')).not.toBeNull();
+      expect(region('status').textContent?.trim()).toBe('');
+      expect(region('alert').textContent?.trim()).toBe('');
+    });
+
+    it('should put the success message in the status region', () => {
+      component.contactForm.patchValue({ name: 'Steven', message: 'Hello' });
+
+      component.onSubmit();
+      fixture.detectChanges();
+
+      expect(region('status').textContent?.trim()).toBe('Your message has been sent.');
+      expect(region('alert').textContent?.trim()).toBe('');
+    });
+
+    it('should put a sending error in the alert region', () => {
+      spyOn(console, 'error');
+      contactApi.sendMessage.and.returnValue(throwError(() => new Error('Network unavailable')));
+      component.contactForm.patchValue({ name: 'Steven', message: 'Hello' });
+
+      component.onSubmit();
+      fixture.detectChanges();
+
+      expect(region('alert').textContent?.trim()).toBe(
+        'An error occurred while sending the message.'
+      );
+      expect(region('status').textContent?.trim()).toBe('');
+    });
+
+    it('should add no gap to the form while the regions are empty', () => {
+      expect(getComputedStyle(region('status')).position).toBe('absolute');
+      expect(getComputedStyle(region('alert')).position).toBe('absolute');
+    });
+  });
+
   it('should recover when preparing the request throws synchronously', () => {
     spyOn(console, 'error');
     contactApi.sendMessage.and.throwError('Unexpected client error');

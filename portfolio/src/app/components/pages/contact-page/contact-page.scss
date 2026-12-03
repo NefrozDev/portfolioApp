@@ -99,8 +99,15 @@
 }
 
 .contact-page__form {
+  position: relative;
   display: grid;
   gap: 1rem;
+}
+
+// An empty live region stays in the accessibility tree, but out of the grid, so it
+// adds no gap until a message appears in it.
+.contact-page__result:empty {
+  position: absolute;
 }
 
 .contact-page__input,

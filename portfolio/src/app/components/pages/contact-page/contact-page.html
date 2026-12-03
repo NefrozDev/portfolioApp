@@ -111,17 +111,22 @@
           </p>
         }
 
-        @if (submitSuccessMessage()) {
-          <p class="contact-page__feedback contact-page__feedback--success">
-            {{ (submitSuccessMessage() ?? '') | translate }}
-          </p>
-        }
+        <!-- Always in the page, so screen readers announce what appears in them (WCAG 4.1.3). -->
+        <div class="contact-page__result" role="status">
+          @if (submitSuccessMessage()) {
+            <p class="contact-page__feedback contact-page__feedback--success">
+              {{ (submitSuccessMessage() ?? '') | translate }}
+            </p>
+          }
+        </div>
 
-        @if (submitErrorMessage()) {
-          <p class="contact-page__feedback contact-page__feedback--error">
-            {{ (submitErrorMessage() ?? '') | translate }}
-          </p>
-        }
+        <div class="contact-page__result" role="alert">
+          @if (submitErrorMessage()) {
+            <p class="contact-page__feedback contact-page__feedback--error">
+              {{ (submitErrorMessage() ?? '') | translate }}
+            </p>
+          }
+        </div>
 
         <!-- Spam trap: hidden from people, often filled in by bots. -->
         <div class="contact-page__trap" aria-hidden="true">
