@@ -26,7 +26,18 @@ const PROJECT_METADATA: Array<
     id: 'semver-sage',
     category: 'ai-data',
     imageUrl: '/img/projects/semver-sage.png',
-    technologies: ['RAG', 'AI', 'Angular', 'NestJS', 'PostgreSQL', 'Docker', 'Monorepo'],
+    technologies: [
+      'RAG',
+      'AI',
+      'Ollama',
+      'pgvector',
+      'PostgreSQL',
+      'Angular',
+      'NestJS',
+      'Docker',
+      'Nx',
+      'Vitest'
+    ],
     tags: ['architecture', 'documentation', 'performance', 'testing'],
     sourceUrl: 'https://github.com/NefrozDev/semver-sage',
     isFeatured: true
@@ -35,7 +46,15 @@ const PROJECT_METADATA: Array<
     id: 'plano',
     category: 'fullstack',
     imageUrl: '/img/projects/plano.png',
-    technologies: ['Angular', 'NestJS', 'PostgreSQL', 'Docker', 'Playwright', 'GitHub Actions'],
+    technologies: [
+      'Angular',
+      'NestJS',
+      'PostgreSQL',
+      'Docker',
+      'Vitest',
+      'Playwright',
+      'GitHub Actions'
+    ],
     tags: ['accessibility', 'ci-cd', 'responsive', 'security', 'testing'],
     sourceUrl: 'https://github.com/NefrozDev/plano',
     demoUrl: 'https://plano.synapseengineering.dev',
@@ -45,7 +64,16 @@ const PROJECT_METADATA: Array<
     id: 'synapse-auth',
     category: 'backend',
     imageUrl: '/img/projects/synapse-auth.png',
-    technologies: ['NestJS', 'Angular', 'PostgreSQL', 'Docker', 'Access Control', 'Playwright'],
+    technologies: [
+      'OpenID Connect',
+      'NestJS',
+      'Angular',
+      'PostgreSQL',
+      'Docker',
+      'Access Control',
+      'Vitest',
+      'Playwright'
+    ],
     tags: ['accessibility', 'architecture', 'internationalization', 'security', 'testing'],
     sourceUrl: 'https://github.com/NefrozDev/synapse-auth',
     demoUrl: 'https://auth.synapseengineering.dev/account'
@@ -54,7 +82,7 @@ const PROJECT_METADATA: Array<
     id: 'synapse-structures',
     category: 'backend',
     imageUrl: '/img/projects/synapse-structures.png',
-    technologies: ['TypeScript', 'Node.js', 'Monorepo', 'GitHub Actions'],
+    technologies: ['TypeScript', 'Node.js', 'Nx', 'Vitest', 'GitHub Actions'],
     tags: ['documentation', 'maintainability', 'performance', 'testing'],
     sourceUrl: 'https://github.com/NefrozDev/synapse-structures/tree/main/packages/structures'
   },
@@ -62,7 +90,7 @@ const PROJECT_METADATA: Array<
     id: 'synapse-structures-angular',
     category: 'frontend',
     imageUrl: '/img/projects/synapse-structures-angular.png',
-    technologies: ['Angular', 'TypeScript', 'Monorepo'],
+    technologies: ['Angular', 'TypeScript', 'Nx', 'Vitest'],
     tags: ['documentation', 'maintainability', 'performance', 'testing'],
     sourceUrl:
       'https://github.com/NefrozDev/synapse-structures/tree/main/packages/structures-angular'
@@ -71,7 +99,7 @@ const PROJECT_METADATA: Array<
     id: '1',
     category: 'fullstack',
     imageUrl: '/img/projects/portfolio.png',
-    technologies: ['Angular', 'TypeScript', 'Node.js', 'Express', 'Feature-based'],
+    technologies: ['Angular', 'TypeScript', 'Node.js', 'Express', 'OpenID Connect', 'Feature-based'],
     tags: [
       'accessibility',
       'design',

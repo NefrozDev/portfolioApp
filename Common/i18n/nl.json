@@ -88,7 +88,12 @@
       "figma": "Figma is een online ontwerptool voor interfaces waarmee je mock-ups en prototypes maakt en met ontwikkelaars deelt.",
       "wcag": "WCAG is de verzameling richtlijnen voor webtoegankelijkheid van het W3C: ze beschrijven hoe een site bruikbaar wordt voor mensen met een beperking, bijvoorbeeld met het toetsenbord of een schermlezer.",
       "seo": "SEO is een verzameling werkwijzen die zoekmachines helpt een website te begrijpen en te vinden.",
-      "ciCd": "CI/CD is een ontwikkelpraktijk die het testen en uitbrengen van software automatiseert."
+      "ciCd": "CI/CD is een ontwikkelpraktijk die het testen en uitbrengen van software automatiseert.",
+      "nx": "Nx is een buildsysteem voor JavaScript- en TypeScript-monorepo's dat taken alleen uitvoert voor de projecten die een wijziging raakt en hun resultaten in de cache bewaart.",
+      "vitest": "Vitest is een testgereedschapskist voor JavaScript en TypeScript die unittests snel uitvoert, met een API die compatibel is met Jest.",
+      "openIdConnect": "OpenID Connect is een identiteitsprotocol gebaseerd op OAuth 2.0 waarmee een applicatie mensen aanmeldt via een aparte identiteitsprovider en hun identiteit in een ondertekend token ontvangt.",
+      "pgvector": "pgvector is een PostgreSQL-extensie die vectoren opslaat en op gelijkenis doorzoekt, zodat de database de teksten vindt die qua betekenis het dichtst bij een vraag liggen.",
+      "ollama": "Ollama is een tool die grote taalmodellen downloadt en op een lokale computer uitvoert, zodat een applicatie een LLM kan gebruiken zonder betaalde cloud-API."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",

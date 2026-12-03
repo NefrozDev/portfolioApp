@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import request from 'supertest';
 
+import { getGlossaryInfoKey } from '../../../Common/constants/glossary';
+import { getAppTranslations } from '../../../Common/i18n';
 import { app } from '../../app';
 
 test('GET /api/projects should return a project list', async () => {
@@ -56,4 +58,30 @@ test('GET /api/projects should return localized projects', async () => {
     response.body.find((project: { id: string }) => project.id === '1').description,
     'Application de portfolio personnelle construite avec Angular et Node.js.'
   );
+});
+
+test('GET /api/projects tags each project with glossary terms explained in every language', async () => {
+  const response = await request(app).get('/api/projects');
+  const technologies = new Set(
+    (response.body as Array<{ technologies: string[] }>).flatMap((project) => project.technologies)
+  );
+
+  for (const term of ['Nx', 'Vitest', 'OpenID Connect', 'pgvector', 'Ollama']) {
+    assert.ok(technologies.has(term), `${term} is not used by any project`);
+  }
+
+  for (const technology of technologies) {
+    const key = getGlossaryInfoKey(technology);
+
+    if (!key) {
+      continue;
+    }
+
+    for (const language of ['en', 'fr', 'nl', 'es', 'it', 'de']) {
+      const glossary = getAppTranslations(language).app.glossary as Record<string, string>;
+      const entry = glossary[key.replace('app.glossary.', '')];
+
+      assert.ok(typeof entry === 'string' && entry.length > 0, `${key} is missing in ${language}`);
+    }
+  }
 });

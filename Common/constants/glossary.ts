@@ -48,7 +48,12 @@ const GLOSSARY_INFO_KEYS = {
   Figma: 'app.glossary.figma',
   WCAG: 'app.glossary.wcag',
   seo: 'app.glossary.seo',
-  'ci-cd': 'app.glossary.ciCd'
+  'ci-cd': 'app.glossary.ciCd',
+  Nx: 'app.glossary.nx',
+  Vitest: 'app.glossary.vitest',
+  'OpenID Connect': 'app.glossary.openIdConnect',
+  pgvector: 'app.glossary.pgvector',
+  Ollama: 'app.glossary.ollama'
 } as const;
 
 export function getGlossaryInfoKey(term: string): string | undefined {
