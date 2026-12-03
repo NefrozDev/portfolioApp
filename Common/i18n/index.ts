@@ -40,6 +40,7 @@ const PROJECT_METADATA: Array<
     ],
     tags: ['architecture', 'documentation', 'performance', 'testing'],
     sourceUrl: 'https://github.com/NefrozDev/semver-sage',
+    demoUrl: 'https://semversage.synapseengineering.dev',
     isFeatured: true
   },
   {

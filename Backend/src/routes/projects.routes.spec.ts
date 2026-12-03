@@ -44,6 +44,10 @@ test('GET /api/projects should return a project list', async () => {
   assert.ok(structuresProject.description.includes('AVL tree'));
   assert.ok(structuresProject.description.includes('DFS, BFS'));
   assert.equal(structuresProject.demoUrl, undefined);
+  assert.equal(
+    response.body.find((project: { id: string }) => project.id === 'semver-sage').demoUrl,
+    'https://semversage.synapseengineering.dev'
+  );
 
   for (const project of response.body as Array<{ sourceUrl?: string; demoUrl?: string }>) {
     for (const url of [project.sourceUrl, project.demoUrl].filter(Boolean)) {
