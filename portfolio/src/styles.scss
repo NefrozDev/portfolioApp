@@ -17,8 +17,14 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
   background: #020617;
+}
+
+// Smooth scrolling is motion too: only for visitors who have not asked for less.
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
