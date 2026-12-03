@@ -46,3 +46,33 @@ test.describe('the experiences page scrolls as a whole on a computer', () => {
     });
   }
 });
+
+// The list and the detail keep a usable height on a low window or when zoomed in;
+// the page scrolls instead of squeezing them (WCAG 1.4.4, 1.4.10).
+const lowWindows = [
+  { name: 'laptop', width: 1366, height: 620 },
+  { name: 'low window', width: 1280, height: 360 }
+];
+
+test.describe('the projects page stays usable on a low computer window', () => {
+  for (const size of lowWindows) {
+    test.describe(size.name, () => {
+      test.use({ viewport: { width: size.width, height: size.height } });
+
+      test('keeps the list and the detail tall enough and scrolls the page', async ({ page }) => {
+        await openScreen(page, { name: 'en projects', url: '/en/projects' });
+
+        for (const selector of ['app-project-sidebar', 'app-project-detail']) {
+          const box = await page.locator(selector).boundingBox();
+          expect(box, selector).not.toBeNull();
+          expect(box!.height, selector).toBeGreaterThanOrEqual(384);
+        }
+
+        await page.locator('h1').click();
+        await page.keyboard.press('End');
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+        await expect(page.locator('app-site-footer')).toBeInViewport();
+      });
+    });
+  }
+});

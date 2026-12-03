@@ -1,25 +1,24 @@
+// At least the window's height, so the list and the detail fill it on a tall screen,
+// but never so short that they vanish: on a low window or when zoomed in, the whole
+// page scrolls instead (WCAG 1.4.4, 1.4.10).
 .projects-page {
-  height: calc(100vh - var(--header-height) - var(--footer-height));
-  height: calc(100dvh - var(--header-height) - var(--footer-height));
-  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  min-height: calc(100dvh - var(--header-height) - var(--footer-height));
 }
 
-.projects-page .page-content {
-  height: 100%;
-  min-height: 0;
+.projects-page .page-content,
+.projects-page__main,
+.projects-page__main > .container {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
 }
 
 .projects-page__main {
-  height: 100%;
   padding-top: var(--page-top-spacing);
   padding-bottom: 1.5rem;
-}
-
-.projects-page__main > .container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
 }
 
 .projects-page__main app-section-hero {
@@ -64,8 +63,9 @@
 .projects-page__layout {
   display: grid;
   grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
-  flex: 1;
-  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 0 24rem;
+  min-height: 24rem;
   gap: 1rem;
   align-items: stretch;
 }
@@ -90,18 +90,15 @@
 }
 
 @media (max-width: 64rem) {
-  .projects-page {
-    height: auto;
-    min-height: calc(100dvh - var(--header-height) - var(--footer-height));
-  }
-
   .projects-page__main {
-    height: auto;
     padding-bottom: 6rem;
   }
 
   .projects-page__layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    flex: 0 0 auto;
+    min-height: 0;
   }
 
   .projects-page__layout app-project-sidebar,
