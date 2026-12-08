@@ -94,7 +94,12 @@
       "openIdConnect": "OpenID Connect es un protocolo de identidad basado en OAuth 2.0 que permite a una aplicación iniciar la sesión de las personas mediante un proveedor de identidad independiente y recibir su identidad en un token firmado.",
       "pgvector": "pgvector es una extensión de PostgreSQL que almacena vectores y los busca por similitud, lo que permite a la base de datos encontrar los textos de significado más cercano a una pregunta.",
       "ollama": "Ollama es una herramienta que descarga y ejecuta grandes modelos de lenguaje en un ordenador local, para que una aplicación use un LLM sin una API en la nube de pago.",
-      "sso": "El SSO (single sign-on, inicio de sesión único) es un método de autenticación que permite iniciar sesión una sola vez y luego usar varias aplicaciones sin iniciar sesión en cada una."
+      "sso": "El SSO (single sign-on, inicio de sesión único) es un método de autenticación que permite iniciar sesión una sola vez y luego usar varias aplicaciones sin iniciar sesión en cada una.",
+      "typeOrm": "TypeORM es una biblioteca de mapeo objeto-relacional para TypeScript y Node.js que asocia las tablas de la base de datos a clases y versiona los cambios de esquema como migraciones.",
+      "sharp": "sharp es una biblioteca de procesamiento de imágenes para Node.js que redimensiona, convierte y comprime imágenes en el servidor, por ejemplo a WebP.",
+      "caddy": "Caddy es un servidor web que sirve los sitios por HTTPS y reenvía las peticiones a otros servicios, con las cabeceras de seguridad definidas en un único archivo de configuración.",
+      "cloudflare": "Cloudflare es un servicio de red situado delante de un sitio web que guarda su contenido en caché cerca de los visitantes, filtra ataques y oculta la dirección del servidor.",
+      "sonarQube": "SonarQube es una plataforma de calidad del código que analiza el código fuente en busca de errores, vulnerabilidades y cobertura de pruebas, y puede bloquear un cambio que no cumpla los umbrales fijados."
     },
     "placeholders": {
       "mobileBottomNav": "Navegación móvil",
@@ -252,6 +257,11 @@
   },
   "data": {
     "projects": {
+      "ophelie-boulanger": {
+        "title": "Ophélie Boulanger",
+        "shortLabel": "Ophélie Boulanger",
+        "description": "Sitio web de fotógrafa para Ophélie Boulanger en Bélgica: portfolio, tarifas, opiniones y reservas, galerías privadas para que los clientes elijan las pruebas y descarguen después las fotos finales en HD, y un espacio de administración para la fotógrafa. Las pruebas se reducen en el navegador, se recodifican en el servidor sin sus datos de ubicación y se eliminan a los 60 días. Angular y NestJS en un monorepo Nx, PostgreSQL, desplegado con Docker Compose detrás de Cloudflare y verificado según la norma de accesibilidad WCAG 2.2 AA."
+      },
       "semver-sage": {
         "title": "Semver Sage",
         "shortLabel": "Semver Sage",
@@ -292,6 +302,7 @@
           "Semver Sage: un asistente de IA (RAG) que responde preguntas sobre frameworks de JavaScript para la versión exacta que se usa, con fuentes citadas, para evitar alucinaciones de versión.",
           "synapseengineering.dev: mi sitio profesional, que también genera automáticamente mi CV en seis idiomas.",
           "Plano: una aplicación de planificación mobile-first, cuyo siguiente paso es conectarla a calendarios y otras herramientas mediante MCP.",
+          "Ophélie Boulanger (ophelieboulanger.com): un sitio para una clienta, fotógrafa en Bélgica, con reservas, galerías privadas para que los clientes elijan las pruebas y descarguen las fotos finales en HD, y un espacio de administración, desplegado con Docker detrás de Cloudflare.",
           "Un servidor de correo autoalojado que gestiona todo el correo de la empresa sin proveedor externo.",
           "Las tres bases de código pasan por pipelines de CI/CD en GitHub Actions, con despliegue mediante Vercel para mi sitio, y superan su quality gate de SonarQube con calificación A en seguridad, fiabilidad y mantenibilidad."
         ]

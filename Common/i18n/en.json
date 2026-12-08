@@ -94,7 +94,12 @@
       "openIdConnect": "OpenID Connect is an identity protocol built on OAuth 2.0 that lets an application sign people in through a separate identity provider and receive who they are in a signed token.",
       "pgvector": "pgvector is a PostgreSQL extension that stores vectors and searches them by similarity, which lets the database find the texts closest in meaning to a question.",
       "ollama": "Ollama is a tool that downloads and runs large language models on a local computer, so an application can use an LLM without a paid cloud API.",
-      "sso": "SSO (single sign-on) is an authentication method that lets a person sign in once and then use several applications without signing in to each one."
+      "sso": "SSO (single sign-on) is an authentication method that lets a person sign in once and then use several applications without signing in to each one.",
+      "typeOrm": "TypeORM is an object-relational mapping library for TypeScript and Node.js that maps database tables to classes and versions schema changes as migrations.",
+      "sharp": "sharp is a Node.js image processing library that resizes, converts and compresses images on the server, for example to WebP.",
+      "caddy": "Caddy is a web server that serves sites over HTTPS and forwards requests to other services, with the security headers set in one configuration file.",
+      "cloudflare": "Cloudflare is a network service placed in front of a website that caches its content close to visitors, filters attacks and hides the address of the server.",
+      "sonarQube": "SonarQube is a code quality platform that analyzes source code for bugs, vulnerabilities and test coverage, and can block a change that does not meet the set thresholds."
     },
     "placeholders": {
       "mobileBottomNav": "Mobile navigation",
@@ -252,6 +257,11 @@
   },
   "data": {
     "projects": {
+      "ophelie-boulanger": {
+        "title": "Ophélie Boulanger",
+        "shortLabel": "Ophélie Boulanger",
+        "description": "Photographer's website for Ophélie Boulanger in Belgium: portfolio, pricing, reviews and booking, private client galleries to pick proofs and then download the final HD photos, and an admin space for the photographer. Proofs are resized in the browser, re-encoded on the server without their location data and deleted after 60 days. Angular and NestJS in an Nx monorepo, PostgreSQL, deployed with Docker Compose behind Cloudflare, and checked against the WCAG 2.2 AA accessibility standard."
+      },
       "semver-sage": {
         "title": "Semver Sage",
         "shortLabel": "Semver Sage",
@@ -292,6 +302,7 @@
           "Semver Sage: an AI assistant (RAG) that answers questions about JavaScript frameworks for the exact version in use, with cited sources, to avoid version hallucinations.",
           "synapseengineering.dev: my professional site, which also generates my CV automatically in six languages.",
           "Plano: a mobile-first planning app, with calendar and tool integrations through MCP as the next step.",
+          "Ophélie Boulanger (ophelieboulanger.com): a client website for a photographer in Belgium, with booking, private client galleries to pick proofs and download the final HD photos, and an admin space, deployed with Docker behind Cloudflare.",
           "A self-hosted mail server that handles all of the company's email without a third-party provider.",
           "All three codebases run through CI/CD pipelines on GitHub Actions, with Vercel deploying my site, and pass their SonarQube quality gate with A ratings for security, reliability and maintainability."
         ]

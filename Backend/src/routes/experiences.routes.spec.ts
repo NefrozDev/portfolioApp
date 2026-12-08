@@ -110,17 +110,18 @@ test('GET /api/experiences should list the Synapse Engineering founder role firs
     synapseExperience.technologies.find((technology: { name: string }) => technology.name === 'Angular'),
     { name: 'Angular', version: '22' }
   );
-  for (const name of ['NestJS', 'PostgreSQL', 'RAG', 'Playwright', 'SonarQube', 'GitHub Actions', 'Vercel']) {
+  for (const name of ['NestJS', 'PostgreSQL', 'RAG', 'Playwright', 'SonarQube', 'GitHub Actions', 'Vercel', 'TypeORM', 'sharp', 'Caddy', 'Cloudflare']) {
     assert.ok(
       synapseExperience.technologies.some((technology: { name: string }) => technology.name === name),
       `missing ${name}`
     );
   }
-  assert.equal(synapseExperience.highlights.length, 6);
+  assert.equal(synapseExperience.highlights.length, 7);
   assert.match(synapseExperience.highlights[1], /^Semver Sage/);
   assert.match(synapseExperience.highlights[2], /six langues/);
   assert.match(synapseExperience.highlights[3], /^Plano.*MCP/);
-  assert.match(synapseExperience.highlights[5], /CI\/CD sur GitHub Actions.*Vercel pour mon site.*SonarQube/);
+  assert.match(synapseExperience.highlights[4], /^Ophélie Boulanger \(ophelieboulanger\.com\).*photographe/);
+  assert.match(synapseExperience.highlights[6], /CI\/CD sur GitHub Actions.*Vercel pour mon site.*SonarQube/);
   assert.equal(synapseExperience.recommendationLetterUrl, undefined);
   assert.equal(synapseExperience.profileUrl, undefined);
 });

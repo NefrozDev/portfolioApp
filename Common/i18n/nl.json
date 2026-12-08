@@ -94,7 +94,12 @@
       "openIdConnect": "OpenID Connect is een identiteitsprotocol gebaseerd op OAuth 2.0 waarmee een applicatie mensen aanmeldt via een aparte identiteitsprovider en hun identiteit in een ondertekend token ontvangt.",
       "pgvector": "pgvector is een PostgreSQL-extensie die vectoren opslaat en op gelijkenis doorzoekt, zodat de database de teksten vindt die qua betekenis het dichtst bij een vraag liggen.",
       "ollama": "Ollama is een tool die grote taalmodellen downloadt en op een lokale computer uitvoert, zodat een applicatie een LLM kan gebruiken zonder betaalde cloud-API.",
-      "sso": "SSO (single sign-on) is een authenticatiemethode waarmee iemand zich één keer aanmeldt en daarna meerdere applicaties gebruikt zonder zich bij elk ervan aan te melden."
+      "sso": "SSO (single sign-on) is een authenticatiemethode waarmee iemand zich één keer aanmeldt en daarna meerdere applicaties gebruikt zonder zich bij elk ervan aan te melden.",
+      "typeOrm": "TypeORM is een bibliotheek voor object-relationele mapping in TypeScript en Node.js die databasetabellen aan klassen koppelt en schemawijzigingen als migraties versiebeheert.",
+      "sharp": "sharp is een beeldverwerkingsbibliotheek voor Node.js die afbeeldingen op de server verkleint, converteert en comprimeert, bijvoorbeeld naar WebP.",
+      "caddy": "Caddy is een webserver die sites via HTTPS aanbiedt en verzoeken doorstuurt naar andere diensten, met de beveiligingsheaders in één configuratiebestand.",
+      "cloudflare": "Cloudflare is een netwerkdienst vóór een website die de inhoud dicht bij bezoekers in de cache bewaart, aanvallen filtert en het adres van de server verbergt.",
+      "sonarQube": "SonarQube is een platform voor codekwaliteit dat broncode analyseert op bugs, kwetsbaarheden en testdekking, en een wijziging kan tegenhouden die niet aan de ingestelde drempels voldoet."
     },
     "placeholders": {
       "mobileBottomNav": "Mobiele navigatie",
@@ -252,6 +257,11 @@
   },
   "data": {
     "projects": {
+      "ophelie-boulanger": {
+        "title": "Ophélie Boulanger",
+        "shortLabel": "Ophélie Boulanger",
+        "description": "Website van een fotografe voor Ophélie Boulanger in België: portfolio, tarieven, beoordelingen en boekingen, privégalerijen waarin klanten proeven kiezen en daarna de definitieve HD-foto's downloaden, en een beheeromgeving voor de fotografe. Proeven worden in de browser verkleind, op de server zonder locatiegegevens opnieuw gecodeerd en na 60 dagen verwijderd. Angular en NestJS in een Nx-monorepo, PostgreSQL, uitgerold met Docker Compose achter Cloudflare en getoetst aan de toegankelijkheidsnorm WCAG 2.2 AA."
+      },
       "semver-sage": {
         "title": "Semver Sage",
         "shortLabel": "Semver Sage",
@@ -292,6 +302,7 @@
           "Semver Sage: een AI-assistent (RAG) die vragen over JavaScript-frameworks beantwoordt voor de exacte versie die je gebruikt, met bronvermelding, om versiehallucinaties te vermijden.",
           "synapseengineering.dev: mijn professionele website, die ook automatisch mijn cv in zes talen genereert.",
           "Plano: een mobile-first planningsapp, met als volgende stap de koppeling met agenda's en andere tools via MCP.",
+          "Ophélie Boulanger (ophelieboulanger.com): een klantwebsite voor een fotografe in België, met boekingen, privégalerijen waarin klanten proeven kiezen en de definitieve HD-foto's downloaden, en een beheeromgeving, uitgerold met Docker achter Cloudflare.",
           "Een self-hosted mailserver die alle e-mail van het bedrijf afhandelt zonder externe provider.",
           "De drie codebases doorlopen CI/CD-pipelines op GitHub Actions, met deployment via Vercel voor mijn website, en halen hun SonarQube quality gate met een A-score voor security, betrouwbaarheid en onderhoudbaarheid."
         ]

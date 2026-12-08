@@ -23,6 +23,29 @@ const PROJECT_METADATA: Array<
   Pick<Project, 'id' | 'category' | 'imageUrl' | 'technologies' | 'tags' | 'sourceUrl' | 'demoUrl' | 'isFeatured'>
 > = [
   {
+    id: 'ophelie-boulanger',
+    category: 'fullstack',
+    imageUrl: '/img/projects/ophelie-boulanger.png',
+    technologies: [
+      'Angular',
+      'NestJS',
+      'PostgreSQL',
+      'TypeORM',
+      'sharp',
+      'Nx',
+      'Docker',
+      'Caddy',
+      'Cloudflare',
+      'Vitest',
+      'Playwright',
+      'SonarQube',
+      'GitHub Actions'
+    ],
+    tags: ['accessibility', 'ci-cd', 'performance', 'responsive', 'security', 'testing'],
+    demoUrl: 'https://ophelieboulanger.com',
+    isFeatured: true
+  },
+  {
     id: 'semver-sage',
     category: 'ai-data',
     imageUrl: '/img/projects/semver-sage.png',
@@ -160,6 +183,8 @@ const EXPERIENCE_METADATA: Array<
       { name: 'Node.js' },
       { name: 'Express' },
       { name: 'PostgreSQL' },
+      { name: 'TypeORM' },
+      { name: 'sharp' },
       { name: 'AI' },
       { name: 'RAG' },
       { name: 'Nx' },
@@ -171,6 +196,8 @@ const EXPERIENCE_METADATA: Array<
       { name: 'GitHub Actions' },
       { name: 'Vercel' },
       { name: 'Docker' },
+      { name: 'Caddy' },
+      { name: 'Cloudflare' },
       { name: 'Linux' }
     ],
     isExpanded: false

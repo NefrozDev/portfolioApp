@@ -54,7 +54,12 @@ const GLOSSARY_INFO_KEYS = {
   'OpenID Connect': 'app.glossary.openIdConnect',
   SSO: 'app.glossary.sso',
   pgvector: 'app.glossary.pgvector',
-  Ollama: 'app.glossary.ollama'
+  Ollama: 'app.glossary.ollama',
+  TypeORM: 'app.glossary.typeOrm',
+  sharp: 'app.glossary.sharp',
+  Caddy: 'app.glossary.caddy',
+  Cloudflare: 'app.glossary.cloudflare',
+  SonarQube: 'app.glossary.sonarQube'
 } as const;
 
 export function getGlossaryInfoKey(term: string): string | undefined {

@@ -27,6 +27,7 @@ test('GET /api/projects should return a project list', async () => {
   const ids = response.body.map((project: { id: string }) => project.id);
 
   assert.deepEqual(ids, [
+    'ophelie-boulanger',
     'semver-sage',
     'plano',
     'synapse-auth',
@@ -48,6 +49,15 @@ test('GET /api/projects should return a project list', async () => {
     response.body.find((project: { id: string }) => project.id === 'semver-sage').demoUrl,
     'https://semversage.synapseengineering.dev'
   );
+
+  const photographerProject = response.body.find(
+    (project: { id: string }) => project.id === 'ophelie-boulanger'
+  );
+
+  assert.equal(photographerProject.category, 'fullstack');
+  assert.equal(photographerProject.demoUrl, 'https://ophelieboulanger.com');
+  // The client's repository is private: no source link.
+  assert.equal(photographerProject.sourceUrl, undefined);
 
   for (const project of response.body as Array<{ sourceUrl?: string; demoUrl?: string }>) {
     for (const url of [project.sourceUrl, project.demoUrl].filter(Boolean)) {
@@ -92,7 +102,19 @@ test('GET /api/projects tags each project with glossary terms explained in every
     (response.body as Array<{ technologies: string[] }>).flatMap((project) => project.technologies)
   );
 
-  for (const term of ['Nx', 'Vitest', 'OpenID Connect', 'SSO', 'pgvector', 'Ollama']) {
+  for (const term of [
+    'Nx',
+    'Vitest',
+    'OpenID Connect',
+    'SSO',
+    'pgvector',
+    'Ollama',
+    'TypeORM',
+    'sharp',
+    'Caddy',
+    'Cloudflare',
+    'SonarQube'
+  ]) {
     assert.ok(technologies.has(term), `${term} is not used by any project`);
   }
 

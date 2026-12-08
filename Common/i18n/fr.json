@@ -94,7 +94,12 @@
       "openIdConnect": "OpenID Connect est un protocole d'identité basé sur OAuth 2.0 qui permet à une application de connecter les personnes via un fournisseur d'identité distinct et de recevoir leur identité dans un jeton signé.",
       "pgvector": "pgvector est une extension de PostgreSQL qui stocke des vecteurs et les recherche par similarité, ce qui permet à la base de données de trouver les textes les plus proches du sens d'une question.",
       "ollama": "Ollama est un outil qui télécharge et exécute des grands modèles de langage sur un ordinateur local, pour qu'une application utilise un LLM sans API cloud payante.",
-      "sso": "Le SSO (single sign-on, authentification unique) est une méthode d'authentification qui permet de se connecter une seule fois puis d'utiliser plusieurs applications sans se connecter à chacune."
+      "sso": "Le SSO (single sign-on, authentification unique) est une méthode d'authentification qui permet de se connecter une seule fois puis d'utiliser plusieurs applications sans se connecter à chacune.",
+      "typeOrm": "TypeORM est une bibliothèque de mapping objet-relationnel pour TypeScript et Node.js qui associe les tables de la base de données à des classes et versionne les changements de schéma sous forme de migrations.",
+      "sharp": "sharp est une bibliothèque de traitement d'images pour Node.js qui redimensionne, convertit et compresse les images sur le serveur, par exemple en WebP.",
+      "caddy": "Caddy est un serveur web qui sert les sites en HTTPS et transmet les requêtes à d'autres services, avec les en-têtes de sécurité définis dans un seul fichier de configuration.",
+      "cloudflare": "Cloudflare est un service réseau placé devant un site web qui met son contenu en cache près des visiteurs, filtre les attaques et masque l'adresse du serveur.",
+      "sonarQube": "SonarQube est une plateforme de qualité du code qui analyse le code source à la recherche de bugs, de vulnérabilités et de couverture de tests, et peut bloquer un changement qui ne respecte pas les seuils fixés."
     },
     "placeholders": {
       "mobileBottomNav": "Navigation mobile",
@@ -252,6 +257,11 @@
   },
   "data": {
     "projects": {
+      "ophelie-boulanger": {
+        "title": "Ophélie Boulanger",
+        "shortLabel": "Ophélie Boulanger",
+        "description": "Site de photographe pour Ophélie Boulanger en Belgique : portfolio, tarifs, avis et réservation, galeries clients privées pour choisir les épreuves puis télécharger les photos HD finales, et espace d'administration pour la photographe. Les épreuves sont réduites dans le navigateur, réencodées sur le serveur sans leurs données de localisation et supprimées après 60 jours. Angular et NestJS dans un monorepo Nx, PostgreSQL, déployé avec Docker Compose derrière Cloudflare et vérifié selon la norme d'accessibilité WCAG 2.2 AA."
+      },
       "semver-sage": {
         "title": "Semver Sage",
         "shortLabel": "Semver Sage",
@@ -292,6 +302,7 @@
           "Semver Sage : un assistant IA (RAG) qui répond aux questions sur les frameworks JavaScript pour la version exacte utilisée, avec des sources citées, afin d'éviter les hallucinations de version.",
           "synapseengineering.dev : mon site professionnel, qui génère aussi automatiquement mon CV en six langues.",
           "Plano : une application de planification mobile-first, dont la prochaine étape est la connexion aux agendas et à d'autres outils via MCP.",
+          "Ophélie Boulanger (ophelieboulanger.com) : un site client pour une photographe en Belgique, avec réservation, galeries clients privées pour choisir les épreuves et télécharger les photos HD finales, et un espace d'administration, déployé avec Docker derrière Cloudflare.",
           "Un serveur mail auto-hébergé qui gère tous les e-mails de la société sans fournisseur tiers.",
           "Les trois bases de code sont vérifiées par des pipelines CI/CD sur GitHub Actions, avec un déploiement via Vercel pour mon site, et valident leur quality gate SonarQube avec la note A en sécurité, fiabilité et maintenabilité."
         ]
