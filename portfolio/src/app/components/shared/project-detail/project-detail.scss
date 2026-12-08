@@ -33,7 +33,9 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  // The frame's ratio follows the viewport (portrait on tall screens, 16:9 on
+  // phones), so the whole screenshot is shown rather than cropped to fit.
+  object-fit: contain;
 }
 
 .project-detail__image--hidden {
