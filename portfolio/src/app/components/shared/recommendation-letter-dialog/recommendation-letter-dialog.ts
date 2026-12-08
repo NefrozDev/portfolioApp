@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   input,
+  signal,
   viewChild
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -27,6 +28,9 @@ export class RecommendationLetterDialog {
     viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   readonly experience = input.required<Experience>();
+  // The letter is only fetched once the dialog opens, so visiting the page
+  // does not download the PDF.
+  readonly isOpen = signal(false);
   readonly safeLetterUrl = computed(() => {
     const url = this.experience().recommendationLetterUrl;
 
@@ -39,11 +43,18 @@ export class RecommendationLetterDialog {
   });
 
   open(): void {
+    this.isOpen.set(true);
     this.dialog().nativeElement.showModal();
   }
 
   close(): void {
     this.dialog().nativeElement.close();
+    this.isOpen.set(false);
+  }
+
+  /** The dialog also closes natively, with the Escape key. */
+  onClosed(): void {
+    this.isOpen.set(false);
   }
 
   closeFromBackdrop(event: MouseEvent): void {

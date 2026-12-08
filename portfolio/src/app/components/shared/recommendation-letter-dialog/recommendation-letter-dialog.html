@@ -2,6 +2,7 @@
   #dialog
   class="recommendation-dialog"
   (click)="closeFromBackdrop($event)"
+  (close)="onClosed()"
   [attr.aria-labelledby]="'recommendation-title-' + experience().id"
 >
   <div class="recommendation-dialog__panel">
@@ -25,12 +26,14 @@
       </button>
     </header>
 
-    @if (safeLetterUrl(); as letterUrl) {
-      <iframe
-        class="recommendation-dialog__document"
-        [src]="letterUrl"
-        [title]="'experiences.recommendationLetterTitle' | translate"
-      ></iframe>
+    @if (isOpen()) {
+      @if (safeLetterUrl(); as letterUrl) {
+        <iframe
+          class="recommendation-dialog__document"
+          [src]="letterUrl"
+          [title]="'experiences.recommendationLetterTitle' | translate"
+        ></iframe>
+      }
     }
 
     <footer class="recommendation-dialog__footer">

@@ -114,7 +114,10 @@ describe('ExperienceCard', () => {
       '.experience-card__recommendation'
     ) as HTMLButtonElement;
 
+    expect(dialog.querySelector('iframe')).toBeNull();
+
     button.click();
+    fixture.detectChanges();
 
     expect(showModal).toHaveBeenCalled();
     expect(button.textContent?.trim()).toBe('Recommendation');
