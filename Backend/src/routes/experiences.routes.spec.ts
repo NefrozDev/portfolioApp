@@ -431,3 +431,25 @@ test('GET /api/experiences should list Python on Synapse Engineering, IC-Green, 
     );
   }
 });
+
+test('GET /api/experiences should list RabbitMQ on every Python role except Codewars', async () => {
+  const response = await request(app).get('/api/experiences?lang=en');
+  const hasTechnology = (experience: { technologies: { name: string }[] }, name: string) =>
+    experience.technologies.some((technology) => technology.name === name);
+  const rabbitMqIds = response.body
+    .filter((experience: { technologies: { name: string }[] }) => hasTechnology(experience, 'RabbitMQ'))
+    .map((experience: { id: string }) => experience.id);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(rabbitMqIds, [
+    'synapse-engineering-founder',
+    'icgreen-lead-dev',
+    'akkodis-internal-project',
+    'pg-ana-sud-consultant',
+    'avanade-academy'
+  ]);
+  assert.equal(
+    hasTechnology(response.body.find((experience: { id: string }) => experience.id === 'codewars-training'), 'RabbitMQ'),
+    false
+  );
+});

@@ -13,6 +13,7 @@ const GLOSSARY_INFO_KEYS = {
   WebSocket: 'app.glossary.webSocket',
   'ROS / ROS2': 'app.glossary.ros',
   MQTT: 'app.glossary.mqtt',
+  RabbitMQ: 'app.glossary.rabbitMq',
   AI: 'app.glossary.ai',
   RAG: 'app.glossary.rag',
   NestJS: 'app.glossary.nestJs',

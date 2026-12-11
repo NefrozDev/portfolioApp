@@ -12,7 +12,7 @@ const SKILL_CATEGORIES: Array<{ id: CategoryId; names: string[] }> = [
   { id: 'backend', names: ['C#', '.NET', 'Python', 'PHP', 'Node.js', 'Express', 'NestJS', 'FastAPI', 'REST API', 'sharp', 'WinDev'] },
   { id: 'frontend', names: ['TypeScript', 'JavaScript', 'Angular', 'HTML', 'CSS', 'SCSS', 'Figma', 'Ionic', 'RxJS', 'NgRx', 'i18n', 'WordPress'] },
   { id: 'business', names: ['Microsoft Dynamics 365', 'Power Platform', 'Shopify', 'Automation'] },
-  { id: 'integration', names: ['AI', 'RAG', 'ROS / ROS2', 'MQTT'] },
+  { id: 'integration', names: ['AI', 'RAG', 'ROS / ROS2', 'MQTT', 'RabbitMQ'] },
   { id: 'quality', names: ['Jasmine', 'Karma', 'Vitest', 'JSDOM', 'Playwright', 'WCAG', 'SonarQube', 'Gerrit'] },
   { id: 'delivery', names: ['Azure DevOps', 'GitHub Actions', 'Jenkins', 'Docker', 'Vercel'] },
   { id: 'infrastructure', names: ['Linux', 'Windows', 'Access Control', 'Server Hardening', 'OWASP', 'Caddy', 'Cloudflare'] }

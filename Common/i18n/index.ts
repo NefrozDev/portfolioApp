@@ -180,6 +180,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'Figma' },
       { name: 'TypeScript' },
       { name: 'Python' },
+      { name: 'RabbitMQ' },
       { name: 'NestJS' },
       { name: 'Node.js' },
       { name: 'Express' },
@@ -216,6 +217,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'CSS', version: '3' },
       { name: 'TypeScript' },
       { name: 'Python' },
+      { name: 'RabbitMQ' },
       { name: 'i18n' },
       { name: 'Jasmine' },
       { name: 'Karma' },
@@ -284,6 +286,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'Node.js' },
       { name: 'FastAPI' },
       { name: 'Python' },
+      { name: 'RabbitMQ' },
       { name: 'NoSQL' },
       { name: 'AI' },
       { name: 'Docker' },
@@ -344,6 +347,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'Automation' },
       { name: 'Data Processing' },
       { name: 'Python' },
+      { name: 'RabbitMQ' },
       { name: 'Jira' },
       { name: 'Windows' }
     ],
@@ -360,6 +364,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'Consulting' },
       { name: 'Leadership' },
       { name: 'Python' },
+      { name: 'RabbitMQ' },
       { name: 'Windows' }
     ],
     isExpanded: false

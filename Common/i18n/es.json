@@ -53,6 +53,7 @@
       "webSocket": "WebSocket es un protocolo de comunicación que mantiene abierta una conexión bidireccional entre un cliente y un servidor.",
       "ros": "ROS es un conjunto de herramientas de software para conectar los componentes de software y hardware de un robot.",
       "mqtt": "MQTT es un protocolo de mensajería que usa poco ancho de banda y pocos recursos del dispositivo, por lo que resulta adecuado para dispositivos conectados y redes limitadas.",
+      "rabbitMq": "RabbitMQ es un message broker: un servidor que recibe los mensajes de las aplicaciones y los guarda en colas hasta que otras aplicaciones los procesan, para que los servicios trabajen de forma asíncrona y se repartan la carga.",
       "ai": "La IA es un campo de la informática que permite al software reconocer patrones, interpretar información y realizar tareas.",
       "nestJs": "NestJS es una caja de herramientas de TypeScript para crear aplicaciones de servidor y API sobre Node.js.",
       "postgreSql": "PostgreSQL es un sistema de bases de datos relacionales que almacena los datos en tablas y los consulta con SQL.",
