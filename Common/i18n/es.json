@@ -304,7 +304,7 @@
           "Plano: una aplicación de planificación mobile-first, cuyo siguiente paso es conectarla a calendarios y otras herramientas mediante MCP.",
           "Ophélie Boulanger (ophelieboulanger.com): un sitio para una clienta, fotógrafa en Bélgica, con reservas, galerías privadas para que los clientes elijan las pruebas y descarguen las fotos finales en HD, y un espacio de administración, desplegado con Docker detrás de Cloudflare.",
           "Un servidor de correo autoalojado que gestiona todo el correo de la empresa sin proveedor externo.",
-          "Las tres bases de código pasan por pipelines de CI/CD en GitHub Actions, con despliegue mediante Vercel para mi sitio, y superan su quality gate de SonarQube con calificación A en seguridad, fiabilidad y mantenibilidad."
+          "Todas mis bases de código pasan por pipelines de CI/CD en GitHub Actions, con despliegue mediante Vercel para mi sitio, y superan su quality gate de SonarQube con calificación A en seguridad, fiabilidad y mantenibilidad."
         ]
       },
       "icgreen-lead-dev": {
@@ -393,7 +393,7 @@
       },
       "codewars-training": {
         "company": "Codewars",
-        "period": "Jul 2020 - Dic 2020",
+        "period": "Jul 2020 - Actualidad",
         "highlights": [
           "Practiqué la resolución de problemas algorítmicos en Codewars, una plataforma de retos de programación, hasta alcanzar el top 2 % de los usuarios.",
           "Completé más de 500 kata, principalmente en JavaScript y también en C# y Python.",

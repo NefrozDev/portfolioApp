@@ -179,6 +179,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'CSS', version: '3' },
       { name: 'Figma' },
       { name: 'TypeScript' },
+      { name: 'Python' },
       { name: 'NestJS' },
       { name: 'Node.js' },
       { name: 'Express' },
@@ -341,6 +342,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'SQL' },
       { name: 'Automation' },
       { name: 'Data Processing' },
+      { name: 'Python' },
       { name: 'Jira' },
       { name: 'Windows' }
     ],
@@ -356,6 +358,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'Power Platform' },
       { name: 'Consulting' },
       { name: 'Leadership' },
+      { name: 'Python' },
       { name: 'Windows' }
     ],
     isExpanded: false

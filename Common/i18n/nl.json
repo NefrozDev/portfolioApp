@@ -304,7 +304,7 @@
           "Plano: een mobile-first planningsapp, met als volgende stap de koppeling met agenda's en andere tools via MCP.",
           "Ophélie Boulanger (ophelieboulanger.com): een klantwebsite voor een fotografe in België, met boekingen, privégalerijen waarin klanten proeven kiezen en de definitieve HD-foto's downloaden, en een beheeromgeving, uitgerold met Docker achter Cloudflare.",
           "Een self-hosted mailserver die alle e-mail van het bedrijf afhandelt zonder externe provider.",
-          "De drie codebases doorlopen CI/CD-pipelines op GitHub Actions, met deployment via Vercel voor mijn website, en halen hun SonarQube quality gate met een A-score voor security, betrouwbaarheid en onderhoudbaarheid."
+          "Al mijn codebases doorlopen CI/CD-pipelines op GitHub Actions, met deployment via Vercel voor mijn website, en halen hun SonarQube quality gate met een A-score voor security, betrouwbaarheid en onderhoudbaarheid."
         ]
       },
       "icgreen-lead-dev": {
@@ -393,7 +393,7 @@
       },
       "codewars-training": {
         "company": "Codewars",
-        "period": "Jul 2020 - Dec 2020",
+        "period": "Jul 2020 - Heden",
         "highlights": [
           "Oefende algoritmisch probleemoplossen op Codewars, een platform met programmeeruitdagingen, en bereikte de top 2% van de gebruikers.",
           "Voltooide meer dan 500 kata, voornamelijk in JavaScript en daarnaast in C# en Python.",

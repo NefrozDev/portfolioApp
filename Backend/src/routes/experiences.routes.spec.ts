@@ -197,7 +197,7 @@ test('GET /api/experiences should place the Codewars training between Noomia and
   assert.equal(codewarsExperience.role, 'Competitive Programming');
   assert.equal(codewarsExperience.profileUrl, 'https://www.codewars.com/users/Nefroz');
   assert.equal(codewarsExperience.status, 'self-employed');
-  assert.equal(codewarsExperience.period, 'Juil 2020 - Déc 2020');
+  assert.equal(codewarsExperience.period, "Juil 2020 - Aujourd'hui");
   assert.equal(codewarsExperience.logoUrl, '/img/experiences/codewars.svg');
   assert.deepEqual(
     codewarsExperience.technologies.map((technology: { name: string }) => technology.name),
@@ -417,4 +417,17 @@ test('GET /api/experiences should include Monorepo on Synapse Engineering, IC-Gr
     'icgreen-lead-dev',
     'akkodis-internal-project'
   ]);
+});
+
+test('GET /api/experiences should list Python on Synapse Engineering, ANA & SUD and Avanade', async () => {
+  const response = await request(app).get('/api/experiences?lang=en');
+
+  assert.equal(response.status, 200);
+  for (const id of ['synapse-engineering-founder', 'pg-ana-sud-consultant', 'avanade-academy']) {
+    const experience = response.body.find((item: { id: string }) => item.id === id);
+    assert.ok(
+      experience.technologies.some((technology: { name: string }) => technology.name === 'Python'),
+      `${id} should list Python`
+    );
+  }
 });

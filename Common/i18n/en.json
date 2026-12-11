@@ -304,7 +304,7 @@
           "Plano: a mobile-first planning app, with calendar and tool integrations through MCP as the next step.",
           "Ophélie Boulanger (ophelieboulanger.com): a client website for a photographer in Belgium, with booking, private client galleries to pick proofs and download the final HD photos, and an admin space, deployed with Docker behind Cloudflare.",
           "A self-hosted mail server that handles all of the company's email without a third-party provider.",
-          "All three codebases run through CI/CD pipelines on GitHub Actions, with Vercel deploying my site, and pass their SonarQube quality gate with A ratings for security, reliability and maintainability."
+          "All my codebases run through CI/CD pipelines on GitHub Actions, with Vercel deploying my site, and pass their SonarQube quality gate with A ratings for security, reliability and maintainability."
         ]
       },
       "icgreen-lead-dev": {
@@ -393,7 +393,7 @@
       },
       "codewars-training": {
         "company": "Codewars",
-        "period": "Jul 2020 - Dec 2020",
+        "period": "Jul 2020 - Present",
         "highlights": [
           "Practiced algorithmic problem solving on Codewars, a coding challenge platform, reaching the top 2% of users.",
           "Completed more than 500 kata, mainly in JavaScript, with some in C# and Python.",
