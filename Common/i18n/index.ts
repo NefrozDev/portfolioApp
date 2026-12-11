@@ -215,6 +215,7 @@ const EXPERIENCE_METADATA: Array<
       { name: 'HTML', version: '5' },
       { name: 'CSS', version: '3' },
       { name: 'TypeScript' },
+      { name: 'Python' },
       { name: 'i18n' },
       { name: 'Jasmine' },
       { name: 'Karma' },

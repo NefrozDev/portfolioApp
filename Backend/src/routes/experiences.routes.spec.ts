@@ -419,11 +419,11 @@ test('GET /api/experiences should include Monorepo on Synapse Engineering, IC-Gr
   ]);
 });
 
-test('GET /api/experiences should list Python on Synapse Engineering, ANA & SUD and Avanade', async () => {
+test('GET /api/experiences should list Python on Synapse Engineering, IC-Green, ANA & SUD and Avanade', async () => {
   const response = await request(app).get('/api/experiences?lang=en');
 
   assert.equal(response.status, 200);
-  for (const id of ['synapse-engineering-founder', 'pg-ana-sud-consultant', 'avanade-academy']) {
+  for (const id of ['synapse-engineering-founder', 'icgreen-lead-dev', 'pg-ana-sud-consultant', 'avanade-academy']) {
     const experience = response.body.find((item: { id: string }) => item.id === id);
     assert.ok(
       experience.technologies.some((technology: { name: string }) => technology.name === 'Python'),
